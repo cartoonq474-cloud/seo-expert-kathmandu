@@ -1,0 +1,25 @@
+# Local preview helpers (not deployment assets)
+/serve.ps1
+/serve.bat
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Local tooling, backups and test output
+.checks/
+.backups/
+.claude/
+.codex/
+node_modules/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

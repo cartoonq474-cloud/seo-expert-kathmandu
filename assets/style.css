@@ -1,0 +1,1709 @@
+/* Legacy editorial styles for the service and blog pages.
+   Homepage, About, Pricing and Contact use landing.css instead.
+   Font roles are supplied by typography.css, shared with the landing pages.
+   No runtime JavaScript. Brand green #1f5c4d; crimson marks missing facts. */
+
+:root {
+  color-scheme: light;
+
+  /* ---- paper and ink: still carry most of the page ---- */
+  --paper:        #fbfbfb;
+  --paper-sunk:   #f2f3f1;
+  --paper-deep:   #e9ebe8;
+  --ink:          #14161a;
+  --ink-mid:      #3d434c;
+  --ink-soft:     #6b7280;
+  --rule:         #dcdfdb;
+  --rule-strong:  #b9bdb7;
+
+  /* ---- brand: deep green ----
+     #1f5c4d was already in this file as --verify, the colour that
+     marked "something the reader can go and check for themselves."
+     Promoting it to the brand is not a collision, it is the right
+     answer: verification IS the offer this practice sells. So green
+     now means one thing everywhere — brand, tick, and confirmation
+     are the same idea. --verify is kept below as an alias so the
+     fourteen other pages keep working without an edit. */
+  --brand:        #1f5c4d;
+  --brand-mid:    #2f7a65;   /* hover, rules on dark */
+  --brand-deep:   #123c31;   /* hero band body */
+  --brand-ink:    #0b2721;   /* hero band foot */
+  --brand-soft:   #93c2b1;   /* meta text on dark green */
+  --brand-tint:   #eef4f1;   /* panels and icon wells on paper */
+  --brand-edge:   #cfe0d8;   /* borders on paper */
+
+  /* ---- support: a problem, a gap, an unsupplied fact ---- */
+  --signal:       #a8112b;
+  --signal-tint:  #fbeef0;
+
+  /* ---- aliases kept for the other fourteen pages ---- */
+  --verify:       var(--brand);
+  --verify-tint:  var(--brand-tint);
+
+  /* Shared display and reading roles. Only code/pre retain monospace. */
+  --head: var(--font-display);
+  --body: var(--font-body);
+  --util: var(--font-body);
+
+  /* Squared off, because the model for this site is a working
+     document. 3px was already the most a document is allowed; the
+     landing page is set as an editorial poster, which wants hard
+     edges, so these came down again rather than the homepage
+     carrying its own pair. The landing components that want a true
+     square corner set border-radius: 0 outright. */
+  --r:    2px;
+  --r-lg: 3px;
+
+  /* Shadows are tinted with --brand-ink rather than black, so a
+     card lifted off the paper still belongs to the palette. There
+     used to be a second, heavier one for the SERP card; a 40px
+     blur under a card is the single most template-looking thing in
+     a design system, so the card kept the 1px rule instead. */
+  --shadow-1: 0 1px 2px rgba(11,39,33,.06), 0 4px 14px rgba(11,39,33,.07);
+
+  /* Prose measure, with a hard ceiling. 68ch alone was a bug: ch is
+     the width of "0" in whichever body serif the device actually
+     has, and that ranges from Charter's narrow figures to Sitka
+     Text's wide ones — a 25% swing in line length, i.e. 68 to 85
+     characters. min() keeps the character-awareness and caps the
+     damage. Once the webfont loads, 68ch wins and this is moot. */
+  --measure: min(68ch, 42rem);
+
+  /* One width for the whole site: masthead, every band on the
+     homepage, every document page, and the footer all line up on it.
+     Previously .wrap derived its width from the measure, which meant
+     the header was 856px while a landing band wanted 1100px — and a
+     masthead narrower than the hero beneath it reads as a bug. On the
+     fourteen document pages the .railed column (rail + measure ≈
+     792px) now sits left inside this with air to its right, which is
+     what an editorial page with a margin rail should look like. */
+  --shell:   62rem;
+  --rail:    5.5rem;
+  --gutter:  clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size:1.125rem;       /* 18px */
+  line-height: 1.65;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 40rem) {
+  body { font-size:1.0625rem; line-height: 1.58; }
+}
+
+/* ---------- skip link ---------- */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: .75rem 1rem;
+  font-family: var(--util);
+  font-size:.8125rem;
+  z-index: 50;
+}
+.skip:focus { left: 0; }
+
+/* ---------- focus floor ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Crimson is the focus colour on paper because it is the one hue
+   nothing else on paper uses. Inside a dark band it vanishes, so the
+   ring turns white there — a focus ring you cannot see is a keyboard
+   user locked out of the page. */
+.band--brand :focus-visible,
+.band--ink :focus-visible,
+.cta :focus-visible { outline-color: #fff; }
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+
+.wrap {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* The rail. A narrow left column holding section numbers and
+   verification marks — borrowed from the tick-mark column of an
+   audit workpaper, where it records what was actually checked.
+   It carries information, so it collapses rather than shrinks. */
+.railed {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--measure));
+  column-gap: 2rem;
+}
+.railed > .rail {
+  font-family: var(--util);
+  font-size:.75rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: right;
+  padding-top: .55rem;
+  letter-spacing: .02em;
+}
+.railed > .rail b {
+  display: block;
+  font-weight: 600;
+  color: var(--ink-mid);
+}
+.railed > .rail .mark {
+  display: block;
+  margin-top: .35rem;
+  color: var(--verify);
+}
+
+@media (max-width: 56rem) {
+  .railed { grid-template-columns: minmax(0, 1fr); }
+  .railed > .rail {
+    text-align: left;
+    padding-top: 0;
+    padding-bottom: .35rem;
+    border-left: 2px solid var(--rule-strong);
+    padding-left: .6rem;
+  }
+}
+
+/* ---------- header ---------- */
+
+/* Sticky, so the one conversion link is reachable from any scroll
+   position instead of only from the top and the bottom of the page.
+   Pure CSS — there is still no JavaScript on this site. Anything
+   sticky changes where an in-page anchor lands, which is why
+   section { scroll-margin-top } further down grew to clear it. */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.masthead__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding: .85rem 0;
+}
+.wordmark {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size:1.125rem;
+  letter-spacing: -.028em;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+.wordmark span {
+  display: block;
+  font-family: var(--util);
+  font-weight: 400;
+  font-size:0.75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: .15rem;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.15rem;
+  font-family: var(--util);
+  font-size:0.875rem;
+}
+.nav a {
+  color: var(--ink-mid);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--rule-strong); }
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--brand);
+}
+
+/* The masthead CTA. Sitewide boilerplate in the same class as the
+   footer's contact link, not a sixth nav item — the nav stays at
+   five. Before this, a reader on any page had exactly one route to
+   contact and on the homepage it was nine screens down. */
+.hdr__act {
+  font-size:.8125rem;
+  padding: .55rem .95rem;
+  margin: 0;
+  border-radius: 0;
+  border-width: 1.5px;
+  white-space: nowrap;
+}
+
+/* There was a @media (max-width: 30rem) { .hdr__act { display: none } }
+   here and it never once worked: .btn sets display: inline-block a few
+   hundred lines further down at the same specificity, so source order
+   beat it. Measured at 375px, the button was visible the whole time.
+   Deleted rather than repaired — at 375px the header row is 327px wide
+   and the button is 115px of it with no overflow, and hiding the only
+   conversion link in the header on the one device class where a reader
+   is least likely to scroll ten screens was the wrong instinct anyway.
+   What the narrow layout actually needed is below. */
+
+/* Below 40rem the three header items cannot share a row, so they wrap
+   to three and the bar measures 185px — on an 812px phone that is 23%
+   of the viewport, permanently, because the bar is sticky. Two fixes:
+   put the wordmark and the button on one row with the nav on its own,
+   and stop the bar being sticky at this width. The CTA is still in the
+   first screen (the hero button measures y=486) and again at #start,
+   so nothing is lost but the permanent tax. */
+@media (max-width: 40rem) {
+  .masthead { position: static; }
+  .masthead__in { gap: .5rem 1rem; }
+  .nav { flex-basis: 100%; order: 2; gap: 0 1.15rem; }
+  /* 24px was the measured tap height, 44px is the minimum. Padding,
+     not line-height — line-height does not grow the hit box of an
+     inline-level box. .75rem measures 50px; .62rem measured 41px. */
+  .nav a { padding-block: .75rem; }
+  .hdr__act { order: 1; }
+}
+
+/* ---------- breadcrumb ---------- */
+
+.crumbs {
+  font-family: var(--util);
+  font-size:.75rem;
+  color: var(--ink-soft);
+  padding: 1rem 0 0;
+  letter-spacing: .01em;
+}
+.crumbs a { color: var(--ink-mid); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.crumbs a:hover { border-bottom-color: var(--ink-mid); }
+.crumbs span { padding: 0 .45rem; color: var(--rule-strong); }
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+
+h1, h2, h3, h4 {
+  font-family: var(--head);
+  letter-spacing: -.021em;
+  line-height: 1.14;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  font-size:clamp(2rem, 5.4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  margin: 0 0 1.1rem;
+}
+h2 {
+  font-size:clamp(1.75rem, 3.1vw, 2.5rem);
+  letter-spacing: -.03em;
+  font-weight: 700;
+  margin: 3.25rem 0 .35rem;
+}
+h3 {
+  font-size:1.25rem;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  margin: 2.1rem 0 .3rem;
+}
+h4 {
+  font-size:1.1875rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  margin: 1.5rem 0 .25rem;
+}
+
+/* Eyebrow. Names the section's job in the site's own vocabulary,
+   set in the shared interface face rather than a separate font. Brand green,
+   not crimson: there are twenty-odd of these across the site and
+   crimson has to stay rare enough to still mean "problem". */
+.eyebrow {
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin: 0 0 .55rem;
+  font-weight: 500;
+}
+
+p { margin: 0 0 1.15rem; }
+
+/* The lead is the extractive answer — the passage a search
+   engine or an assistant lifts. Set larger so a human lifts it
+   first too. */
+.lead {
+  font-size:1.25rem;
+  line-height: 1.5;
+  color: var(--ink-mid);
+  margin-bottom: 1.6rem;
+}
+@media (max-width: 40rem) { .lead { font-size:1.15rem; } }
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+a:hover { text-decoration-color: var(--brand); }
+
+strong, b { font-weight: 700; color: var(--ink); }
+
+/* .fill — a fact only Bishal holds. Renders visibly on purpose:
+   an invented price or credential must be impossible to publish
+   by accident. Delete the wrapper once the real value is in. */
+.fill {
+  background: var(--signal-tint);
+  color: var(--signal);
+  border-bottom: 1px dashed var(--signal);
+  padding: 0 .12em;
+  font-style: normal;
+}
+
+/* ---------- lists ---------- */
+
+ul, ol { margin: 0 0 1.3rem; padding-left: 1.35rem; }
+li { margin-bottom: .5rem; }
+li::marker { color: var(--ink-soft); }
+ol { padding-left: 1.5rem; }
+
+/* Steps: an ordered process where the number carries real
+   sequence, so it is shown. */
+.steps { list-style: none; padding: 0; counter-reset: step; margin: 1.4rem 0 1.6rem; }
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.35rem;
+}
+.steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: .1rem;
+  font-family: var(--util);
+  font-size:.8125rem;
+  color: var(--brand);
+  font-weight: 500;
+}
+.steps h3, .steps h4 { margin-top: 0; }
+
+/* Plain, unnumbered checklist where order does not matter. */
+.checks { list-style: none; padding: 0; margin: 1.2rem 0 1.5rem; }
+.checks > li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: .6rem;
+}
+.checks > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .62rem;
+  height: .62rem;
+  border: 1.5px solid var(--rule-strong);
+}
+.checks--no > li::before { border-color: var(--signal); background: var(--signal-tint); }
+
+/* ---------- tables ---------- */
+
+.tablewrap { overflow-x: auto; margin: 1.3rem 0 1.6rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--head);
+  font-size:.9375rem;
+}
+caption {
+  text-align: left;
+  font-family: var(--util);
+  font-size:.75rem;
+  color: var(--ink-soft);
+  padding-bottom: .55rem;
+}
+th, td {
+  text-align: left;
+  padding: .68rem .8rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th {
+  font-weight: 650;
+  font-size:.8125rem;
+  letter-spacing: .01em;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+thead th { background: var(--paper-sunk); }
+tbody tr:hover { background: var(--paper-sunk); }
+td.num { font-family: var(--util); font-size:.875rem; white-space: nowrap; }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+
+/* ---------- the signature: an absent result ----------
+   The hero is the thesis. For a business that cannot be found,
+   the most characteristic artifact in its world is the result
+   that is not there. Redaction bars stand in for the pages that
+   do rank — no invented competitor names — and the dashed slot
+   is the gap. Built in CSS, weighs nothing, says the whole
+   positioning before a word of copy is read. */
+
+.serp {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 0 0 1.05rem;
+  margin: 0 0 1.9rem;
+  overflow: hidden;
+}
+
+/* The search field. Sunk and reaching both edges of the card, so it
+   reads as browser chrome rather than as a heading. */
+.serp__q {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--util);
+  font-size:.8125rem;
+  color: var(--ink-mid);
+  background: var(--paper-sunk);
+  border-bottom: 1px solid var(--rule);
+  padding: .8rem 1.1rem;
+  margin: 0 0 1.05rem;
+}
+.serp__q::before { content: "\2315"; color: var(--brand); font-size:1rem; }
+
+/* Every other child is inset individually rather than by a padding on
+   the card, because .serp__q has to reach the edges. Done without a
+   wrapper div on purpose: /local-seo/ uses this component too, and
+   its markup has to keep working untouched. */
+.serp__row { display: block; margin: 0 1.1rem .9rem; }
+.serp__bar {
+  display: block;
+  height: .5rem;
+  border-radius: 2px;
+  background: var(--paper-deep);
+  margin-bottom: .32rem;
+}
+/* The title line of a result that is not yours. Brand green at low
+   opacity: a competitor who ranks is not an error, it is the thing
+   being competed with. */
+.serp__bar--t { height: .6875rem; background: var(--brand); opacity: .26; }
+.w-84 { width: 84%; } .w-72 { width: 72%; } .w-64 { width: 64%; }
+.w-58 { width: 58%; } .w-93 { width: 93%; } .w-46 { width: 46%; }
+
+/* The only crimson on the card, and the entire point of the card. */
+.serp__gap {
+  border: 1.5px dashed var(--signal);
+  border-radius: var(--r);
+  background: var(--signal-tint);
+  padding: .75rem .85rem;
+  font-family: var(--util);
+  font-size:.8125rem;
+  color: var(--signal);
+  margin: .25rem 1.1rem 1.05rem;
+}
+.serp__note {
+  font-family: var(--util);
+  font-size:0.75rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0 1.1rem;
+  letter-spacing: .01em;
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  padding: 1.35rem 1.4rem .4rem;
+  margin: 1.7rem 0;
+}
+.panel > h3, .panel > h4 { margin-top: 0; }
+.panel--flag { background: var(--signal-tint); border-color: #e8c3ca; }
+.panel--flag .eyebrow { color: var(--signal); }
+
+/* Verification note. Green because it marks the one thing this
+   brand sells: a claim the reader can go and check. */
+.verify {
+  border-left: 2.5px solid var(--verify);
+  background: var(--verify-tint);
+  padding: .85rem 1rem .85rem 1rem;
+  margin: 1.5rem 0;
+  font-size:1.0625rem;
+}
+.verify p:last-child { margin-bottom: 0; }
+.verify .eyebrow { color: var(--verify); }
+
+/* ---------- CTA — visually separated from main content ----------
+   Rule 79: promotional elements must not blend into
+   informational copy. Hence the ink block. */
+
+.cta {
+  background: var(--ink);
+  color: #eceff1;
+  padding: 1.6rem 1.5rem;
+  margin: 2.4rem 0;
+}
+.cta h2, .cta h3 { color: #fff; margin: 0 0 .5rem; font-size:1.3rem; }
+.cta p { color: #c4cad1; margin-bottom: 1.1rem; }
+.cta .eyebrow { color: #e78a9b; }
+.cta a { color: #fff; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--head);
+  font-weight: 680;
+  font-size:.9375rem;
+  letter-spacing: -.005em;
+  padding: .85rem 1.3rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1.5px solid var(--paper);
+  border-radius: var(--r);
+  margin: 0 .5rem .5rem 0;
+}
+.btn:hover { background: transparent; color: #fff; }
+.btn--ghost { background: transparent; color: #fff; border-color: #6b7280; }
+.btn--ghost:hover { border-color: #fff; background: transparent; }
+
+/* On-paper button, for use outside the ink block. */
+.btn--ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--ink:hover { background: var(--paper); color: var(--ink); }
+
+/* The brand primary. Green fills only ever appear on a button or a
+   band — never behind body copy, where a tint would start to read as
+   a highlight. */
+.btn--brand { background: var(--brand); color: #fff; border-color: var(--brand); }
+.btn--brand:hover { background: var(--brand-deep); color: #fff; border-color: var(--brand-deep); }
+
+/* The one oversized button, for the hero and the closing band. Square
+   and heavy-bordered: on a poster the primary action is an object,
+   not a rounded pill. */
+.btn--lg {
+  font-size:1.0625rem;
+  padding: 1.05rem 1.6rem;
+  border-width: 2px;
+  border-radius: 0;
+  letter-spacing: -.015em;
+}
+.btn--lg span { padding-left: .3rem; }
+
+/* ---------- hero conversion block ---------- */
+
+/* The one place on the site where a promotional element sits inside the opening
+   passage rather than in an ink block. Justified because the homepage is also the
+   landing page: a reader who is already convinced should not have to scroll the
+   whole argument to find a way to act. */
+.hero__act { margin: 1.6rem 0 1.9rem; }
+.hero__act .note {
+  font-family: var(--util);
+  font-size:.75rem;
+  color: var(--ink-soft);
+  margin: .35rem 0 0;
+}
+
+/* Four things a reader can confirm without taking anyone's word for it. Green
+   tick, because --verify already means exactly that. Deliberately not a place for
+   client counts or testimonials — every line restates a claim argued in full
+   further down the page, so nothing here needs a .fill. */
+.proof {
+  display: grid;
+  /* Fixed two columns, not auto-fit. auto-fit resolves against the ch-based
+     measure, and ch varies by which body serif the device actually has — on a
+     wide fallback it fitted three columns and orphaned the fourth item. Four
+     facts want a 2x2 block on every machine. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.5rem;
+  list-style: none;
+  padding: .9rem 0 0;
+  margin: 1.5rem 0 1.9rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--util);
+  font-size:.75rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 34rem) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+}
+.proof li { position: relative; padding-left: .95rem; margin: 0; }
+.proof li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--verify);
+}
+.proof b {
+  display: block;
+  font-family: var(--head);
+  font-size:.8125rem;
+  font-weight: 650;
+  color: var(--ink-mid);
+  margin-bottom: .1rem;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq { border-top: 1px solid var(--rule); margin: 1.6rem 0 0; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary {
+  cursor: pointer;
+  padding: .95rem 0;
+  font-family: var(--head);
+  font-weight: 650;
+  font-size:1.0625rem;
+  letter-spacing: -.01em;
+  list-style: none;
+  display: flex;
+  gap: .75rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "+";
+  font-family: var(--util);
+  color: var(--brand);
+  font-weight: 400;
+  flex: none;
+}
+.faq details[open] summary::before { content: "\2212"; }
+.faq details > *:not(summary) { padding-left: 1.5rem; }
+.faq details p:last-child { padding-bottom: .5rem; }
+
+/* ---------- pull figure ---------- */
+
+.figure {
+  font-family: var(--util);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: .9rem 0;
+  margin: 1.7rem 0;
+  display: grid;
+  gap: .3rem;
+}
+.figure b { font-family: var(--head); font-size:1.75rem; letter-spacing: -.02em; line-height: 1; }
+.figure span { font-size:.75rem; color: var(--ink-soft); letter-spacing: .02em; }
+/* A placeholder figure keeps the large treatment: .figure b wins on font-size
+   (0,1,1 beats 0,1,0) while .fill still supplies the red marker. So write
+   <b class="fill">, never <b><span class="fill">> — the nested span would match
+   .figure span and shrink the number to caption size. */
+
+/* ---------- testimony ---------- */
+
+/* Someone else's words, set apart from mine. A left rule in ink rather than a
+   tinted panel, because a page of these would otherwise become a wall of
+   coloured boxes. */
+.quote {
+  margin: 1.7rem 0;
+  padding: .1rem 0 .1rem 1.3rem;
+  border-left: 2.5px solid var(--ink);
+}
+.quote p { font-size:1.06rem; }
+.quote > *:last-child { margin-bottom: 0; }
+.quote cite {
+  display: block;
+  font-family: var(--util);
+  font-style: normal;
+  font-size:.75rem;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  margin-top: .65rem;
+}
+.quote cite b { color: var(--ink-mid); font-weight: 600; }
+/* Unverified testimony is a weaker claim than verified testimony, and the page
+   should look like it knows the difference. */
+.quote--unverified { border-left-color: var(--rule-strong); }
+
+/* ---------- contact form ---------- */
+
+.form { margin: 1.6rem 0 0; }
+.field { margin-bottom: 1.1rem; }
+.field label {
+  display: block;
+  font-family: var(--util);
+  font-size:0.875rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin-bottom: .35rem;
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  font-family: var(--body);
+  font-size:1.0625rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--rule-strong);
+  padding: .65rem .7rem;
+}
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--ink); }
+.hint { font-family: var(--util); font-size:.75rem; color: var(--ink-soft); margin: .3rem 0 0; }
+
+/* ---------- direct contact rows ---------- */
+
+.direct { list-style: none; padding: 0; margin: 1.4rem 0; }
+.direct li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: .35rem 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+.direct dt, .direct .k {
+  font-family: var(--util);
+  font-size:.75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: .2rem;
+}
+@media (max-width: 34rem) {
+  .direct li { grid-template-columns: 1fr; }
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  border-top: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  margin-top: 4rem;
+  padding: 2.4rem 0 2.4rem;
+  font-size:1rem;
+}
+.foot__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2rem;
+}
+.foot h2 {
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin: 0 0 .7rem;
+}
+.foot ul { list-style: none; padding: 0; margin: 0; font-size:.9375rem; }
+.foot li { margin-bottom: .4rem; }
+.foot a { color: var(--ink-mid); }
+.foot__nap { font-style: normal; font-size:.9375rem; color: var(--ink-mid); }
+.foot__nap b { display: block; color: var(--ink); font-family: var(--head); }
+.foot__base {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  font-family: var(--util);
+  font-size:.75rem;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+
+/* The last band on the homepage is already sunk, so a sunk footer
+   directly beneath it would merge into one grey slab. A rule is
+   cheaper than a colour change. */
+.band--flush + .foot { margin-top: 0; }
+
+/* ---------- utility ---------- */
+
+.hr { border: 0; border-top: 1px solid var(--rule); margin: 2.6rem 0; }
+.small { font-size:.9375rem; color: var(--ink-mid); }
+.mono { font-family: var(--font-mono); font-size:.875rem; }
+main { padding-bottom: 1rem; }
+/* Clears the sticky masthead. An in-page anchor that lands underneath
+   a fixed header is the classic sticky-nav bug, and three anchors on
+   the homepage — #causes, #services, #start — are linked from all
+   fifteen pages' navigation or from the hero.
+   6rem, not 5.25rem: measured, the masthead is 90px once it carries
+   the CTA button, so 84px landed every anchored section 6px behind it.
+   If the masthead ever changes height, re-measure this — the two
+   numbers are coupled and nothing enforces it. */
+section { scroll-margin-top: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ============================================================
+   LANDING
+   ------------------------------------------------------------
+   Everything below exists for the homepage, which is the one page
+   on this site that has to sell rather than explain. The other
+   fourteen are documents and keep using .railed above.
+
+   The organising idea is bands: full-width horizontal stripes,
+   alternating paper / sunk / brand / ink, each holding one job.
+   A band is a <section> that owns the whole viewport width and
+   carries its own .shell inside it — which is why bands sit
+   OUTSIDE .wrap in the markup, not inside it. Put a band inside
+   .wrap and it silently stops being full-bleed.
+   ============================================================ */
+
+.band { padding: clamp(2.75rem, 6vw, 4.5rem) 0; }
+.band--sunk { background: var(--paper-sunk); border-block: 1px solid var(--rule); }
+.band--tint { background: var(--brand-tint); border-block: 1px solid var(--brand-edge); }
+.band--ink  { background: var(--ink); color: #eceff1; }
+
+/* The one gradient in the system. Flat #1f5c4d over 700px of hero
+   goes muddy on a cheap panel; falling toward --brand-ink gives the
+   band a top-lit direction and keeps the white type off the
+   darkest area. */
+.band--brand {
+  background: var(--brand-deep);
+  background-image:
+    linear-gradient(162deg, var(--brand) 0%, var(--brand-deep) 54%, var(--brand-ink) 100%);
+  color: #d8e8e1;
+}
+
+.band--brand h1, .band--brand h2, .band--brand h3,
+.band--ink h1, .band--ink h2, .band--ink h3 { color: #fff; }
+.band--brand .lead { color: #cfe3da; }
+.band--brand .eyebrow { color: var(--brand-soft); }
+.band--ink .eyebrow { color: #9fb3ad; }
+.band--ink p { color: #c4cad1; }
+.band--brand a, .band--ink a { color: #fff; }
+.band--brand .btn--ghost { border-color: rgba(255,255,255,.42); }
+.band--brand .btn--ghost:hover { border-color: #fff; }
+
+/* Containers. Bands reuse .wrap — there is one site width and it is
+   --shell. .prose clamps a column of running text back to a readable
+   measure inside it, which .railed used to do by grid. */
+.prose { max-width: var(--measure); }
+
+/* ---------- hero ---------- */
+
+.hero { padding: clamp(2.25rem, 5vw, 3.9rem) 0 clamp(1.9rem, 4vw, 3rem); }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+/* The SERP card is the argument, not an ornament, so it stays above
+   the proof strip when the columns stack rather than being pushed to
+   the bottom of the page. */
+@media (max-width: 60rem) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+}
+.hero__grid .lead { margin-bottom: 1.5rem; }
+.hero__grid .serp { margin-bottom: 0; }
+/* .band--brand .hero__act .note used to be here. The hero is paper
+   now, not green, and .hero__act exists only on the homepage hero, so
+   the two classes can no longer co-occur. The paper case is handled
+   by .home .hero__act .note in the LANDING section.
+   The .proof inversions above are kept: .proof and .band--brand are
+   both general-purpose and can legitimately meet again. */
+
+/* ---------- section head ----------
+   Carries the workpaper section number that .rail used to hold on
+   this page. The rail itself is gone from the homepage: a narrow
+   left tick column fights a full-width band, and a landing page
+   that alternates between the two reads as two half-finished
+   designs. The number survives because it was the good part. */
+.sechead { max-width: var(--measure); margin: 0 0 clamp(1.5rem, 3vw, 2.3rem); }
+.sechead--wide { max-width: 52rem; }
+.sechead__n {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 .8rem;
+}
+.sechead__n b { color: var(--brand); font-weight: 600; letter-spacing: .06em; }
+.sechead__n::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--rule); }
+.sechead h2 { margin: 0 0 .55rem; }
+.sechead > p { margin: 0; }
+.sechead > p + p { margin-top: .8rem; }
+.band--brand .sechead__n, .band--ink .sechead__n { color: var(--brand-soft); }
+.band--brand .sechead__n b, .band--ink .sechead__n b { color: #fff; }
+.band--brand .sechead__n::after,
+.band--ink .sechead__n::after { background: rgba(255,255,255,.22); }
+
+/* ---------- cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.2rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 62rem) {
+  .cards, .cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .cards, .cards--2, .cards--4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 1.2rem 1.25rem 1.3rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 { margin: .8rem 0 .4rem; font-size:1.0625rem; }
+.card p { font-size:1rem; line-height: 1.55; color: var(--ink-mid); margin: 0; }
+
+/* Icon well. The icon is decorative reinforcement of a heading that
+   already says the thing, which is why every one of them is
+   aria-hidden in the markup. */
+.card__i {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r);
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-edge);
+  color: var(--brand);
+}
+.card__i svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A whole card as one link. Underlines are removed here and only
+   here, because the entire rectangle is the affordance and an
+   underline under just the heading would lie about the hit area. */
+a.card--link { text-decoration: none; color: inherit; display: flex; }
+a.card--link:hover { border-color: var(--brand); box-shadow: var(--shadow-1); }
+a.card--link:hover .card__more { color: var(--brand-deep); }
+
+/* Pushed to the bottom so a row of cards with unequal copy still
+   lines its footers up. */
+.card__when {
+  margin: .85rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--util);
+  font-size:.75rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.card__when b {
+  display: block;
+  font-family: var(--util);
+  font-weight: 500;
+  font-size:0.75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: .2rem;
+}
+.card__more {
+  margin: auto 0 0;
+  padding-top: .9rem;
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.card__more::after { content: " \2192"; }
+
+/* ---------- counts ----------
+   Four numbers, and every one of them counts something visible on
+   this page: six causes listed below, four stages in the process,
+   eight service areas in the grid. No client totals, no traffic
+   percentages, no "years of experience" — there is still no
+   verifiable proof asset on this site, and a fabricated number in
+   a big green figure is the most damaging edit available here. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 46rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats li { background: var(--paper); padding: 1.05rem 1.1rem 1.15rem; margin: 0; }
+.stats b {
+  display: block;
+  font-family: var(--head);
+  font-size:1.95rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+  color: var(--brand);
+}
+.stats span {
+  display: block;
+  margin-top: .45rem;
+  font-family: var(--util);
+  font-size:.75rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- process flow ----------
+   The same four stages the .steps list holds on the other pages,
+   laid across the band instead of down the page, because on a
+   landing page the point is that there are only four of them. */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: flow;
+}
+@media (max-width: 62rem) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .flow { grid-template-columns: minmax(0, 1fr); } }
+.flow > li {
+  counter-increment: flow;
+  margin: 0;
+  padding-top: .95rem;
+  border-top: 2px solid var(--brand);
+}
+.flow > li::before {
+  content: counter(flow, decimal-leading-zero);
+  display: block;
+  font-family: var(--util);
+  font-size:.75rem;
+  letter-spacing: .07em;
+  color: var(--brand);
+  margin-bottom: .5rem;
+}
+.flow h3 { margin: 0 0 .4rem; font-size:1.0625rem; }
+.flow p { font-size:1rem; line-height: 1.55; color: var(--ink-mid); margin: 0; }
+
+/* ---------- two-column strip ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+@media (max-width: 52rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > .photo { max-width: 14.5rem; }
+}
+.split .prose > *:first-child { margin-top: 0; }
+
+/* ---------- editorial two-column ----------
+   A narrower heading column beside a wider content column. Used for
+   the FAQ and the closing block, where a single column of text under
+   a 74rem shell would leave half the band empty. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+@media (max-width: 56rem) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.duo .sechead { margin-bottom: clamp(1rem, 2vw, 1.4rem); }
+.duo .faq { margin-top: 0; }
+.duo > div > *:last-child { margin-bottom: 0; }
+
+/* The last band before the footer, which brings its own 4rem. */
+.band--flush { padding-bottom: .5rem; }
+
+/* ---------- the one spacing utility ----------
+   Three blocks on the homepage follow a grid rather than a paragraph
+   — stats under cards, a footnote under cards, a panel under the flow
+   — and grids carry margin: 0 so their own siblings cannot collapse
+   into them. One class instead of three near-identical component
+   rules, and no inline style attributes anywhere on the site. */
+.pushed { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* The photo frame that used to live here was replaced by .imgslot in
+   the LANDING section below. It did the same job — a marked frame for
+   an asset that does not exist yet — but only for one asset. The page
+   now has five missing images (a portrait and four certification
+   badges), so one component serves them all rather than two
+   components serving one each. */
+
+/* ---------- boxed block ----------
+   For a table or a list that needs to sit on paper inside a sunk or
+   tinted band without dissolving into it. */
+.boxed {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 1.2rem 1.3rem .3rem;
+}
+.boxed > .tablewrap { margin: 0; }
+.boxed > .tablewrap caption { padding-bottom: .7rem; }
+.boxed > *:last-child { margin-bottom: 1rem; }
+
+/* ---------- closing CTA band ---------- */
+
+.ctaband {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  align-items: center;
+}
+@media (max-width: 52rem) { .ctaband { grid-template-columns: minmax(0, 1fr); } }
+.ctaband h2 { margin: 0 0 .6rem; }
+
+.mini { list-style: none; margin: 0; padding: 0; font-family: var(--util); font-size:.8125rem; }
+.mini li {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  gap: .65rem;
+  padding: .72rem 0;
+  margin: 0;
+  border-top: 1px solid rgba(255,255,255,.15);
+  line-height: 1.45;
+}
+.mini li:last-child { border-bottom: 1px solid rgba(255,255,255,.15); }
+.mini i { font-style: normal; color: var(--brand-soft); }
+
+/* ---------- proof strip, band width ----------
+   Must come after the base .proof rules and after their 34rem
+   query, or the mobile single-column override loses to it. */
+.proof--wide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(1.9rem, 4vw, 2.75rem) 0 0;
+  padding-top: 1.15rem;
+}
+@media (max-width: 62rem) { .proof--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .proof--wide { grid-template-columns: minmax(0, 1fr); } }
+
+.band--brand .proof { border-top-color: rgba(255,255,255,.2); color: #b3d0c5; }
+.band--brand .proof b { color: #fff; }
+.band--brand .proof li::before { color: var(--brand-soft); }
+
+/* ============================================================
+   LANDING — EDITORIAL POSTER
+   ------------------------------------------------------------
+   Everything below is scoped to .home, which is on <body> in
+   index.html and nowhere else.
+
+   That scope is load-bearing, not tidiness. This stylesheet is
+   shared by fifteen pages and the classes below are everywhere:
+   .eyebrow has fifty-odd uses, .btn forty-odd, .checks thirty-odd.
+   A display type scale written unscoped would silently reset all
+   fourteen document pages — which are documents, and should go on
+   reading like documents.
+
+   So there are two voices in one stylesheet with one switch:
+     .home            → sans, poster, colour-blocked, 92px headline
+     the other 14     → serif, workpaper, .railed, 54px headline
+
+   Why the homepage changed at all: measured before this pass it was
+   2,666 words, 31 paragraphs over 35 words, 12 screens of scroll,
+   h2 at only 1.56x body size, 8 of 11 bands grey-on-white, and the
+   CTA band was the second-SMALLEST block on the page at 382px,
+   9.7 screens down. Every one of those is a blog, not a landing
+   page. The fix was compressing the essay, not decorating it.
+   ============================================================ */
+
+.home {
+  /* 62rem cannot hold a 92px headline beside a card. Overriding the
+     token on <body> widens the masthead, main and footer together;
+     widening only the bands would put a narrow masthead above a wide
+     hero, which is the bug the :root comment warns about. */
+  --shell: 68rem;
+}
+
+/* ---------- historical .home layout ----------
+   The current homepage uses home-harmony.css. Document pages now use
+   the shared Inter body role; Source Serif is no longer loaded. */
+.home main {
+  font-family: var(--head);
+  font-size:1.0625rem;
+  line-height: 1.55;
+}
+
+/* The display headline. The tracking and the leading are the whole
+   trick — at 92px the document defaults of -.021em/1.14 read as a
+   large paragraph rather than as a headline. */
+.home .hero h1 {
+  font-size:clamp(2.5rem, 8.5vw, 5.75rem);
+  letter-spacing: -.035em;
+  line-height: .94;
+  margin: 0 0 1.4rem;
+}
+.home .band h2 {
+  font-size:clamp(1.9rem, 4.6vw, 3rem);
+  letter-spacing: -.03em;
+  line-height: 1.03;
+  /* 44rem, not the 34rem this started at, and not var(--measure).
+     A measure limit is for reading paragraphs; at 48px it is a wrap
+     point. Every h2 on the page was breaking to two or three lines
+     inside a 544px column while 1088px of shell sat beside it — the
+     same fault the 360 pass found in the h1. Widening this took ~300px
+     off the page and cost nothing. Headings are not body copy. */
+  max-width: 44rem;
+  margin: 0 0 .7rem;
+}
+.home .band--ink h2, .home .hero h1 { max-width: none; }
+.home .lead {
+  font-family: var(--head);
+  font-size:clamp(1.125rem, 2vw, 1.4375rem);
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  color: var(--ink-mid);
+  max-width: 32rem;
+}
+.home .band h3 { font-size:1.125rem; letter-spacing: -.015em; }
+.home .prose p { max-width: 34rem; }
+
+/* Band padding was 72px on every band — uniform, and therefore
+   rhythmless. It went to 112px in the first draft of this section, and
+   that was measured as a mistake: twelve bands × 224px is 2,688px of
+   pure padding, a quarter of the whole page, which is how a page gets
+   LONGER during a compression pass. 80px at desktop is the number that
+   still reads as open. Raise it and check docHeight before keeping it. */
+.home .band { padding: clamp(2.5rem, 5.5vw, 5rem) 0; }
+
+/* ---------- oversized section numeral ----------
+   The number used to be 11px of mono in a kicker line. On a poster
+   the numeral is the ornament, so it grows to ~72px and the label
+   sits on its baseline. Same information, doing visual work. */
+.home .sechead { max-width: 52rem; }
+.home .sechead > p { max-width: var(--measure); }
+.home .sechead__n {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0 0 .35rem;
+}
+.home .sechead__n b {
+  font-family: var(--head);
+  font-size:clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: .78;
+  color: var(--brand);
+}
+.home .sechead__n::after { display: none; }
+
+/* Put the light type back on the two dark bands. The rules above are
+   more specific than the .band--brand / .band--ink overrides they sit
+   beneath, so without these the section numeral on the green services
+   band would be brand green ON brand green — invisible. Anything that
+   restyles a shared component under .home has to be checked against
+   the dark-band overrides for exactly this reason. */
+.home .band--brand .sechead__n b,
+.home .band--ink .sechead__n b { color: #fff; }
+.home .band--brand .lead { color: #cfe3da; }
+
+/* The contact rows in band 09 sit on green now. Both of these are
+   general-purpose × general-purpose, like the .proof inversions above,
+   so they belong beside them rather than under .home. */
+.band--brand .direct li { border-bottom-color: rgba(255,255,255,.2); }
+.band--brand .direct .k { color: var(--brand-soft); }
+
+/* ---------- the strip band ----------
+   One thin band, for the four-item proof strip that used to sit in
+   the hero. It was measured as part of why the first screen carried
+   twenty competing elements; directly below the fold it does the same
+   job without competing with the headline for the first read. */
+.home .band--strip { padding: 1.35rem 0; }
+.home .band--strip .proof { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* ---------- hero ----------
+   Paper on the left, a hard-edged green block on the right holding
+   the SERP card. Nothing is centred and nothing is rounded. */
+.home .hero {
+  /* Clips the green block's overshoot — see .hero__block. */
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  /* Owns the first screen. Before this the hero was 744px against a
+     900px fold, so the next section's number peeked in at the bottom
+     and read as a layout bug. 4.5rem is the sticky masthead. */
+  min-height: calc(100svh - 4.5rem);
+  display: grid;
+  align-content: center;
+}
+.home .hero__grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.home .hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: 1.1rem;
+}
+.home .hero .eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: var(--brand);
+  flex: none;
+}
+
+/* The green block. It reaches the right edge of the window without
+   using 100vw — on Windows 100vw includes the scrollbar, so a
+   100vw-wide child puts a horizontal scrollbar on the page. 50rem
+   always overshoots the widest gutter, and .hero clips it. */
+.home .hero__block {
+  background: var(--brand);
+  background-image: linear-gradient(155deg, var(--brand-mid) 0%, var(--brand) 45%, var(--brand-deep) 100%);
+  margin-right: -50rem;
+  padding: clamp(1.5rem, 3.2vw, 2.4rem);
+  padding-right: 50rem;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+}
+@media (max-width: 60rem) {
+  .home .hero { min-height: 0; display: block; }
+  .home .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .home .hero__block {
+    margin: 0 calc(-1 * var(--gutter));
+    padding: clamp(1.4rem, 5vw, 2rem) var(--gutter);
+  }
+}
+
+/* The SERP card inside the block. Squared off and given a hard
+   offset instead of a blur: a printed card pinned to a poster, not
+   a floating panel. Scoped to .home .hero because /local-seo/ uses
+   .serp too and its markup must keep working untouched. */
+.home .hero .serp {
+  border-radius: 0;
+  border-color: var(--brand-ink);
+  box-shadow: 10px 10px 0 rgba(11,39,33,.32);
+  margin: 0;
+}
+
+/* The hero's one action. A second same-weight button beside it was
+   half of why the fold had twenty competing elements — the
+   alternative is a text link now. */
+.home .hero__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.1rem;
+  margin: 1.75rem 0 0;
+}
+.home .hero__act .btn { margin: 0; }
+.home .hero__act .note {
+  font-family: var(--util);
+  font-size:.75rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 11rem;
+}
+.home .hero__alt {
+  font-family: var(--util);
+  font-size:.75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin: 1.5rem 0 0;
+}
+.home .hero__alt a { color: var(--ink); text-decoration-color: var(--brand); }
+
+/* ---------- cards, poster edition ---------- */
+
+.home .card { border-radius: 0; padding: 1.35rem 1.4rem 1.45rem; }
+.home .card__i { border-radius: 0; }
+.home a.card--link:hover { box-shadow: 6px 6px 0 var(--brand-edge); }
+
+/* White cards on the green band. .band--brand sets light type for
+   its own copy, and a card is paper, so every colour inside one has
+   to be put back explicitly. This is the price of colour-blocking a
+   band that also holds components designed for paper — and cheaper
+   than a second card component. */
+.home .band--brand .card { background: var(--paper); color: var(--ink); }
+.home .band--brand .card h3 { color: var(--ink); }
+.home .band--brand .card p { color: var(--ink-mid); }
+.home .band--brand .card__when,
+.home .band--brand .card__when b { color: var(--ink-soft); }
+.home .band--brand .card__more { color: var(--brand); }
+.home .band--brand a.card--link:hover { box-shadow: 6px 6px 0 var(--brand-ink); }
+.home .band--brand .small { color: #cfe3da; }
+
+/* ---------- the services grid runs four across ----------
+   The shared .cards grid is three across, which puts eight service
+   cards on three rows (3+3+2) — a ragged last row and ~300px of page
+   height bought for nothing. Four across inside the 68rem .home shell
+   gives 2 rows of 4, exactly filled, at ~250px per card. That is tight,
+   and it is why the card copy in band 03 is one short sentence: this
+   grid is the reason for that constraint, not a coincidence. */
+.home #services .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 62rem) {
+  .home #services .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 38rem) {
+  .home #services .cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- numbered cause cards ----------
+   Icons on the eight service cards, numerals on the six causes.
+   Not decoration either way: the services are a menu, so an icon
+   helps scanning; the causes are checked in a fixed order, and that
+   order is the actual argument of the section, so they are counted.
+   The counter is in CSS rather than in the markup so that reordering
+   the cards cannot desynchronise the numbers from their sequence. */
+.home .cards--num { counter-reset: cause; }
+.home .cards--num > .card { counter-increment: cause; }
+.home .card__tag {
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 .5rem;
+  padding-bottom: .55rem;
+  border-bottom: 2px solid var(--brand);
+}
+.home .cards--num > .card .card__tag::before {
+  content: counter(cause, decimal-leading-zero);
+  color: var(--brand);
+  font-weight: 500;
+  padding-right: .5rem;
+}
+.home .cards--num > .card h3 { margin: 0 0 .45rem; }
+.home .card__chk {
+  margin: auto 0 0;
+  padding-top: .95rem;
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.home .card__chk::before { content: "\2713"; padding-right: .4rem; }
+
+/* ---------- oversized flow numerals ---------- */
+
+.home .flow > li { border-top-width: 3px; padding-top: 1.05rem; }
+.home .flow > li::before {
+  font-family: var(--head);
+  font-size:clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: .85;
+  margin-bottom: .55rem;
+}
+
+/* ---------- image placeholder ----------
+   ONE marked slot component, used by the portrait and by every
+   certification badge. Same principle as .fill and the same crimson:
+   an unsupplied asset has to be impossible to publish by accident.
+   It states the exact pixel size and the exact path it wants, so
+   filling it needs no reference back to this file.
+
+   There is no stock photography anywhere on this site and there will
+   not be. A bought portrait on a page whose whole argument is "go and
+   check this yourself" would be the most self-defeating asset on it.
+
+   To fill one, replace the whole <span class="imgslot"> with an <img>
+   carrying imgslot--set, which drops the placeholder chrome:
+     <img class="imgslot imgslot--set" src="/assets/bishal-oli.jpg"
+          width="580" height="725" loading="lazy" decoding="async"
+          alt="Bishal Oli, SEO consultant, Kathmandu"> */
+.imgslot {
+  display: grid;
+  place-content: center;
+  gap: .3rem;
+  text-align: center;
+  border: 1.5px dashed var(--signal);
+  background: var(--signal-tint);
+  color: var(--signal);
+  font-family: var(--util);
+  font-size:0.75rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  padding: .9rem .7rem;
+}
+.imgslot b {
+  font-family: var(--head);
+  font-size:.8125rem;
+  letter-spacing: -.01em;
+  color: var(--signal);
+}
+.imgslot--sq { aspect-ratio: 1 / 1; }
+.imgslot--portrait { aspect-ratio: 4 / 5; }
+.imgslot--set {
+  border: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  padding: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ---------- growth results ----------
+   The layout of a case-study strip with every figure still unfilled.
+   Deliberately NOT plausible-looking numbers: this page's entire
+   pitch is "go and check it in your own Search Console", and a
+   fabricated before/after on that page is the one lie that would
+   cost the sale. Marked slots let the design be judged now and make
+   the numbers impossible to ship by accident.
+
+   No Review, Rating or aggregateRating schema describes any of this,
+   and none may ever be added — a growth figure is not a review, and
+   review markup without attributable reviews is a manual action. */
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 52rem) { .results { grid-template-columns: minmax(0, 1fr); } }
+.results > li {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--brand);
+  padding: 1.2rem 1.3rem 1.3rem;
+  margin: 0;
+}
+.result__who {
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 .9rem;
+}
+.result__fig { margin: 0; }
+.result__fig div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .6rem;
+  padding: .6rem 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.result__fig dt {
+  font-family: var(--util);
+  font-size:0.75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  flex: 1 1 auto;
+}
+.result__fig dd {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size:1.0625rem;
+  letter-spacing: -.02em;
+}
+.result__src {
+  font-family: var(--util);
+  font-size:0.75rem;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  color: var(--ink-soft);
+  margin: .9rem 0 0;
+}
+
+/* ---------- certifications ----------
+   Every badge links to the issuer's verification page. An
+   unverifiable badge is worse than no badge on a site whose whole
+   argument is that you should not have to take its word for it. */
+.creds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 62rem) { .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .creds { grid-template-columns: minmax(0, 1fr); } }
+.creds > li { margin: 0; display: grid; gap: .6rem; align-content: start; }
+.creds .imgslot { max-width: 6.5rem; }
+.creds b {
+  display: block;
+  font-family: var(--head);
+  font-size:.9375rem;
+  letter-spacing: -.012em;
+  line-height: 1.3;
+}
+.creds span:not(.fill) {
+  display: block;
+  font-family: var(--util);
+  font-size:0.75rem;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  color: var(--ink-soft);
+}
+
+/* ---------- closing CTA, rebuilt ----------
+   It was 382px tall — the second-smallest band on a 10,789px page,
+   holding the most important message on it. */
+.home .ctaband { align-items: center; gap: clamp(1.75rem, 4vw, 4rem); }
+.home .band--ink { padding: clamp(4rem, 9vw, 8rem) 0; }
+.home .band--ink h2 {
+  font-size:clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -.033em;
+  line-height: 1;
+}
+.home .band--ink .lead { color: #c4cad1; }
+.home .band--ink .btn--lg { border-color: var(--paper); }
+
+/* ---------- portrait column ----------
+   Narrower than the document .split, because at 92px headline scale a
+   16rem portrait beside a column of copy is the asymmetry; a 14.5rem
+   one just looks small. */
+.home .split { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+@media (max-width: 52rem) {
+  .home .split { grid-template-columns: minmax(0, 1fr); }
+  .home .split > .imgslot { max-width: 16rem; }
+}
+
+/* The document .duo gives its heading column .82fr, which inside the
+   68rem .home shell is 394px — narrow enough that "Common questions",
+   sixteen characters, broke across two lines at 48px. The document
+   pages set their h2 at 32px and are fine; this shell is not. */
+.home .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); }
+@media (max-width: 56rem) { .home .duo { grid-template-columns: minmax(0, 1fr); } }

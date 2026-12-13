@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-12-13",
+  "distribution": "Google Fonts official distribution; locally hosted, not a runtime CDN dependency",
+  "files": [
+    {
+      "file": "bricolage-grotesque-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+      "bytes": 77836,
+      "sha256": "C85C2F55D133D94342ABACBF91EAFF0C57422B626E2F62C34BDD45B3C19C16A5",
+      "declaration": "@font-face {\n  font-family: 'Bricolage Grotesque';\n  font-style: normal;\n  font-weight: 400 800;\n  font-stretch: 100%;\n  font-display: swap;\n  src: url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}"
+    },
+    {
+      "file": "inter-latin-italic.woff2",
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcCm3FwrK3iLTcvnUwQT9g.woff2",
+      "bytes": 79716,
+      "sha256": "C58F9D530BAA7E96355F444502ECA739D5EEFA0F328F3D635B73648373214629",
+      "declaration": "@font-face {\n  font-family: 'Inter';\n  font-style: italic;\n  font-weight: 400 800;\n  font-display: swap;\n  src: url(https://fonts.gstatic.com/s/inter/v21/UcCm3FwrK3iLTcvnUwQT9g.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}"
+    },
+    {
+      "file": "inter-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcCo3FwrK3iLTcviYwY.woff2",
+      "bytes": 72920,
+      "sha256": "2C295D99E26DCF357D4D01BCF270FD6924B600C9A13DD8C363EF114F4C6976FA",
+      "declaration": "@font-face {\n  font-family: 'Inter';\n  font-style: normal;\n  font-weight: 400 800;\n  font-display: swap;\n  src: url(https://fonts.gstatic.com/s/inter/v21/UcCo3FwrK3iLTcviYwY.woff2) format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}"
+    }
+  ]
+}

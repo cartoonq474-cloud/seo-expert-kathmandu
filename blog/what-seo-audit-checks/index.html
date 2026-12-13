@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-NP">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an SEO Audit Actually Checks — And What It Can't Tell You | Bishal Oli</title>
+<meta name="description" content="The four layers a real SEO audit examines, in order, and the six questions no audit can answer honestly. Read this before you pay for one.">
+<link rel="canonical" href="https://seoexpertkathmandu.com/blog/what-seo-audit-checks/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SEO Expert Kathmandu">
+<meta property="og:title" content="What an SEO Audit Actually Checks — And What It Can't Tell You">
+<meta property="og:description" content="The four layers a real SEO audit examines, and the six questions no audit can answer honestly.">
+<meta property="og:url" content="https://seoexpertkathmandu.com/blog/what-seo-audit-checks/">
+<meta property="og:locale" content="en_NP">
+<meta name="twitter:card" content="summary">
+
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/typography.css">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__in">
+      <a class="wordmark" href="/">Bishal Oli <span>SEO Expert · Kathmandu</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a class="btn btn--brand hdr__act" href="/contact/#audit">Request an audit</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span>What an SEO audit checks
+  </nav>
+</div>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- ===================== 00 · HERO ===================== -->
+  <section class="railed" aria-labelledby="h1">
+    <div class="rail"><b>00</b><span>Definition</span></div>
+    <div>
+      <p class="eyebrow">Article · SEO audit cluster · <span class="fill">ADD PUBLISH DATE</span></p>
+      <h1 id="h1">What an SEO Audit Actually Checks — And What It Can't Tell You</h1>
+      <p class="lead">An SEO audit examines four layers in sequence: whether search engines
+      can find your pages, whether they can be delivered fast enough to be usable,
+      whether they answer the question the searcher asked, and whether anyone outside
+      your own site vouches for them. A layer only matters once the layer beneath it
+      works.</p>
+
+      <p>That sequence is the whole method, and it is why the order of the findings is
+      more valuable than the findings themselves. Below is what each layer contains, and
+      then the more useful half — the six questions no audit can answer honestly,
+      including <a href="/seo-audit/">my audit service</a>. If someone tells you their
+      audit answers those six, they are selling you a forecast, not a diagnosis.</p>
+
+      <div class="figure">
+        <b>Four layers, in order</b>
+        <span>Found → delivered → relevant → trusted. Fixing layer three while layer one is broken changes nothing</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 01 ===================== -->
+  <section class="railed" aria-labelledby="h-one">
+    <div class="rail"><b>01</b><span>Layer one</span></div>
+    <div>
+      <h2 id="h-one">Can your pages be found at all</h2>
+      <p>Everything else is theoretical until this is settled. A page that is not in the
+      index cannot rank for anything, no matter how well it is written.</p>
+
+      <p>The audit works through the mechanics of discovery. Whether the sitemap exists,
+      is reachable, and lists the pages you actually want indexed rather than every URL
+      the CMS can generate. Whether the robots file blocks anything important — a
+      staging rule left in place after launch is a classic and catastrophic version.
+      Whether any page carries a <span class="mono">noindex</span> tag it should not.
+      Whether canonical tags point at the intended address or at a duplicate. Whether
+      internal links reach every page, because a page with no links pointing at it is
+      hard to discover and reads as unimportant.</p>
+
+      <p>Then it compares two counts: how many pages you have, and how many are indexed.
+      A large gap is the single most informative number in an audit, and it is free to
+      look up.</p>
+
+      <div class="verify">
+        <p class="eyebrow">Check this yourself</p>
+        <p>In Search Console, open Indexing then Pages. The report splits your URLs into
+        indexed and not indexed, and gives a reason for each exclusion. Read the reasons.
+        "Crawled — currently not indexed" means Google saw the page and declined it, which
+        is a quality or duplication signal. "Excluded by noindex tag" means somebody put
+        that there. Those two need completely different responses.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 02 ===================== -->
+  <section class="railed" aria-labelledby="h-two">
+    <div class="rail"><b>02</b><span>Layer two</span></div>
+    <div>
+      <h2 id="h-two">Can the page be delivered fast enough to be used</h2>
+      <p>The second layer is the mechanical experience of the page. Google publishes
+      exactly what it measures here, which makes this the least arguable section of any
+      audit: Largest Contentful Paint at or under 2.5 seconds, Interaction to Next Paint
+      at or under 200 milliseconds, Cumulative Layout Shift at or under 0.1. Those apply
+      to real visits, and the mobile figures are the ones that count because indexing is
+      mobile-first.</p>
+
+      <p>Around those three numbers sit the causes: image files delivered at ten times
+      the dimensions they display at, scripts that block rendering, fonts that arrive
+      late and shift the text, a server far from the visitor. The audit's job here is not
+      to report the score, which anyone can look up in a minute, but to identify which
+      two or three of the causes account for most of the delay — and to say what each
+      costs to fix, because a CDN and a rebuild are very different propositions.</p>
+
+      <p>This layer also covers whether the site is genuinely usable on a phone, whether
+      it is served over HTTPS throughout with no mixed content, and whether structured
+      data is present, valid and honest about what the page contains.</p>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 03 ===================== -->
+  <section class="railed" aria-labelledby="h-three">
+    <div class="rail"><b>03</b><span>Layer three</span></div>
+    <div>
+      <h2 id="h-three">Does the page answer the question that was asked</h2>
+      <p>The third layer is the one people mean when they say "SEO", and it is mostly
+      editorial rather than technical.</p>
+
+      <p>The audit maps each page to the query it is supposed to win, then asks whether
+      the page reads as an answer to that query. Does the title name the thing a buyer
+      would search for, or the thing the business calls it internally? Is there one
+      <span class="mono">h1</span> stating the subject plainly? Do the subheadings work
+      as a set of questions a reader would actually ask, in an order that makes sense?
+      Are the specifics on the page — what is included, what it costs, how long it takes,
+      what happens next — or are they held back for the enquiry?</p>
+
+      <p>It also looks for pages competing with each other. Two pages aimed at the same
+      query split the signals between them and both underperform what one page would have
+      achieved. This is invisible unless somebody lays the pages out side by side, and it
+      is one of the more common findings on a site that has been added to for several
+      years.</p>
+
+      <div class="verify">
+        <p class="eyebrow">Check this yourself</p>
+        <p>Take your most important page. Cover everything except the title and the
+        subheadings, and read only those. If a stranger could not tell from that skeleton
+        what you sell, who it is for and what it costs, the page is decorative below the
+        fold. Search engines read that skeleton first too.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 04 ===================== -->
+  <section class="railed" aria-labelledby="h-four">
+    <div class="rail"><b>04</b><span>Layer four</span></div>
+    <div>
+      <h2 id="h-four">Does anyone outside your site vouch for you</h2>
+      <p>The fourth layer is everything that happens off your own domain: links from
+      other sites, mentions of your business name, listings and directories, and whether
+      the details you publish about yourself agree with each other everywhere they
+      appear.</p>
+
+      <p>An audit here is largely an inventory. Which sites link to you, and would you
+      be comfortable if a human reviewer looked at that list? Google's link spam policy
+      is public and specific about paid and exchanged links, and about the
+      <span class="mono">rel="sponsored"</span> and <span class="mono">rel="nofollow"</span>
+      attributes that make a commercial relationship declarable rather than deceptive. If
+      a previous supplier bought links on your behalf, that list is the first place it
+      shows.</p>
+
+      <p>The consistency question is duller and matters more for a local business. If your
+      business name, address and phone number are written three different ways across your
+      website, your Business Profile and the directories that list you, you are asking
+      search engines to decide whether those are one business or three.</p>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 05 ===================== -->
+  <section class="railed" aria-labelledby="h-five">
+    <div class="rail"><b>05</b><span>Limits</span></div>
+    <div>
+      <h2 id="h-five">The six things an audit cannot tell you</h2>
+      <p>This is the section audits leave out, and it is the section that tells you
+      whether the person writing yours is being straight with you.</p>
+
+      <ul class="checks checks--no">
+        <li><b>What a ranking will earn you.</b> Position and revenue are connected
+        through click-through rate, conversion rate and margin, and nobody has reliable
+        figures for all three on your business before the fact. Any rupee forecast
+        attached to a ranking is a sales device.</li>
+
+        <li><b>Why Google ranked something.</b> An audit can observe what the pages
+        ranking above you have in common. It cannot see the ranking system, and
+        correlation across ten results is not a cause. Honest findings are phrased as
+        "these pages share X, and X is consistent with published guidance", never as
+        "Google ranks them because of X".</li>
+
+        <li><b>How much a query is searched in Nepal.</b> Keyword volume figures come
+        from modelled estimates that are thin for small markets and for
+        non-English-script queries. For Nepal specifically, treat volume numbers as a
+        rough ordering, never as a quantity. Your own Search Console impression data is
+        the only reliable demand signal you have, and it only covers queries you already
+        appear for.</li>
+
+        <li><b>What your competitors are doing.</b> An audit sees their published output.
+        It cannot see their budget, their internal strategy, their conversion rate, or
+        whether their traffic is producing any business at all. A competitor ranking above
+        you may be losing money doing it.</li>
+
+        <li><b>How long it will take.</b> Crawling, assessment and any competitive
+        response all have their own timescales, and none of them are under your control.
+        A specific month named in advance is a guess with a confident font.</li>
+
+        <li><b>Whether your offer is competitive.</b> This is the largest limit of all.
+        Search can put your page in front of the right person at the right moment. If the
+        price, the guarantee or the response time then loses the comparison, the SEO
+        worked and the business lost. No audit can fix that, and an audit that does not
+        mention it is flattering you.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 06 ===================== -->
+  <section class="railed" aria-labelledby="h-six">
+    <div class="rail"><b>06</b><span>Deliverable</span></div>
+    <div>
+      <h2 id="h-six">A tool export is not an audit</h2>
+      <p>Most of what gets sold as an audit in this market is a crawler report with a
+      cover page. You can tell the difference by looking at the structure of the
+      document rather than its length.</p>
+
+      <p>A tool export is organised by category — all the title tag issues together, all
+      the image issues together — and lists everything it found, because software cannot
+      judge. A ranked list of nine things, in the order they should be done, with the
+      reason each sits where it does, is a set of judgements. The judgements are what you
+      are paying for. The list of issues was free.</p>
+
+      <div class="verify">
+        <p class="eyebrow">Check this yourself</p>
+        <p>Before commissioning any audit, ask one question: will the findings be ranked
+        by revenue impact, or grouped by category? Then ask for a sample page of a
+        previous audit with the client details removed. A supplier who cannot show you
+        the shape of the deliverable has not decided what it is yet.</p>
+      </div>
+
+      <p>The other honest signal is length. A hundred-page document is usually a sign
+      that nothing was prioritised, because prioritising means deciding what not to
+      include.</p>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 07 · FAQ ===================== -->
+  <section class="railed" aria-labelledby="h-faq">
+    <div class="rail"><b>07</b><span>Questions</span></div>
+    <div>
+      <h2 id="h-faq">Questions I get asked about this</h2>
+
+      <div class="faq">
+        <details>
+          <summary>How often should a site be audited?</summary>
+          <p>Once properly, then not again until something changes — a redesign, a
+          platform migration, a large drop in traffic, or a new set of services. Annual
+          audits on a site nobody has touched mostly re-report the findings you already
+          declined to act on.</p>
+        </details>
+        <details>
+          <summary>Can I audit my own site?</summary>
+          <p>You can do layer one and most of layer two yourself with Search Console and
+          PageSpeed Insights, both free, and the checks in this article will get you a
+          long way. Layer three is harder to do on your own work because you already know
+          what the page means. Layer four needs a link data source you probably do not
+          have.</p>
+        </details>
+        <details>
+          <summary>Do I need to give an auditor access to my accounts?</summary>
+          <p>For a useful audit, yes — read-only access to Search Console and analytics
+          at minimum, because without them the auditor is guessing at which queries and
+          pages matter. Grant read-only rather than owner, and remove it when the work
+          ends. An audit conducted with no account access can only examine the public
+          surface of the site.</p>
+        </details>
+        <details>
+          <summary>What should the deliverable actually be?</summary>
+          <p>One document you keep, containing the findings in the order they should be
+          fixed, what each one costs in money or hours, and what you should expect to see
+          change if it is fixed. If it is a recording of a call or a dashboard login that
+          expires, you have rented an opinion rather than bought one.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ===================== 08 · CTA ===================== -->
+  <section class="cta">
+    <p class="eyebrow">Next step</p>
+    <h2>See the deliverable before you commission it</h2>
+    <p>The audit page sets out the four layers above as they apply to your site, what
+    the document contains, and what is explicitly out of scope.</p>
+    <p><a class="btn btn--brand btn--lg" href="/seo-audit/">See what the SEO audit covers</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/seo-audit/">SEO Audit</a></li>
+          <li><a href="/local-seo/">Local SEO &amp; Google Business Profile</a></li>
+          <li><a href="/technical-seo/">Technical SEO</a></li>
+          <li><a href="/content-seo/">Content &amp; On-Page SEO</a></li>
+          <li><a href="/ecommerce-seo/">Ecommerce SEO</a></li>
+          <li><a href="/link-building/">Link Building</a></li>
+          <li><a href="/ai-search-visibility/">AI Search Visibility</a></li>
+          <li><a href="/seo-training/">SEO Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/pricing/">SEO Pricing</a></li>
+          <li><a href="/about/">About Bishal Oli</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <address class="foot__nap">
+          <b>Bishal Oli</b>
+          SEO Consultant<br>
+          Kathmandu, Nepal<br>
+          <a href="tel:+9779866735560">+977 9866735560</a><br>
+          <a href="mailto:bishaloli610@gmail.com">bishaloli610@gmail.com</a>
+        </address>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>&copy; 2026 Bishal Oli · seoexpertkathmandu.com</span>
+      <span>Bishal Oli · Founder &amp; CEO, GrowZari</span>
+    </div>
+  </div>
+</footer>
+
+<!--
+  BEFORE PUBLISHING
+
+  1. DATE. No datePublished or dateModified below, on purpose. Add both in ISO 8601 form
+     at publication and match the visible date in the eyebrow.
+
+  2. INTERNAL LINKS. One body link only: up to /seo-audit/ in the second paragraph,
+     anchored "my audit service". Note that the anchor is deliberately first person and
+     deliberately possessive — this post spends five sections describing what audits
+     cannot do, so the link has to read as the author's own service rather than as a
+     generic recommendation, or the section on limits looks like it is undercutting a
+     stranger.
+
+     Do NOT add a link to /technical-seo/ from layer two or to /link-building/ from layer
+     four, however natural it feels. A post links to the money page of its own cluster
+     only. That rule is what stops this post from becoming a second homepage.
+
+  3. THE LIMITS SECTION IS THE ASSET. Section 05 is the reason this page can be cited by
+     an AI answer engine and the reason a buyer trusts the rest of the site. Do not soften
+     it, do not shorten it, and do not move it below the FAQ. If a future edit adds a
+     forecast or a timeline anywhere on this domain, this section contradicts it — fix the
+     forecast, not this page.
+
+  4. NO STATISTICS. The only numbers are Google's published Core Web Vitals thresholds.
+     The claims about keyword volume data being unreliable for Nepal are stated as a
+     methodological caution, not as a measured figure, which is the honest form. Do not
+     convert them into percentages.
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#webpage",
+      "url": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/",
+      "name": "What an SEO Audit Actually Checks — And What It Can't Tell You",
+      "isPartOf": { "@id": "https://seoexpertkathmandu.com/#website" },
+      "inLanguage": "en-NP",
+      "breadcrumb": { "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#breadcrumb" },
+      "mainEntity": { "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#article" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://seoexpertkathmandu.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://seoexpertkathmandu.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "What an SEO Audit Actually Checks" }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#article",
+      "headline": "What an SEO Audit Actually Checks — And What It Can't Tell You",
+      "description": "The four layers a real SEO audit examines in sequence, and the six questions no audit can answer honestly.",
+      "inLanguage": "en-NP",
+      "isPartOf": { "@id": "https://seoexpertkathmandu.com/#website" },
+      "mainEntityOfPage": { "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#webpage" },
+      "author": { "@id": "https://seoexpertkathmandu.com/#person" },
+      "publisher": { "@id": "https://seoexpertkathmandu.com/#person" },
+      "about": [
+        { "@type": "Thing", "name": "SEO audit" },
+        { "@type": "Thing", "name": "Technical SEO" }
+      ],
+      "mentions": [
+        { "@type": "SoftwareApplication", "name": "Google Search Console" },
+        { "@type": "SoftwareApplication", "name": "PageSpeed Insights" },
+        { "@type": "Thing", "name": "Core Web Vitals" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#faq",
+      "mainEntityOfPage": { "@id": "https://seoexpertkathmandu.com/blog/what-seo-audit-checks/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often should a website be audited for SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once properly, then not again until something changes: a redesign, a platform migration, a large traffic drop, or a new set of services. Annual audits on an untouched site mostly re-report findings the owner already declined to act on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I audit my own website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can do the indexing layer and most of the page-experience layer yourself using Google Search Console and PageSpeed Insights, both free. The relevance layer is harder on your own work because you already know what the page means, and the off-site layer needs a link data source most owners do not have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an SEO auditor need access to my Search Console?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a useful audit, yes — read-only access to Search Console and analytics at minimum, because without them the auditor is guessing at which queries and pages matter. Grant read-only rather than owner access, and remove it when the work ends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an SEO audit deliverable contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One document you keep, containing the findings in the order they should be fixed, what each costs in money or hours, and what should change if it is fixed. A findings list grouped by category rather than ranked by impact is a tool export rather than an audit."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

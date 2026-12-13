@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TWENTY-TWO URLS. Every page on the site that is meant to be indexed is listed here:
+  the homepage, eight service pages, three supporting pages, the blog index, and nine
+  blog posts.
+
+  DELIBERATELY ABSENT: /case-studies/ and /reviews/. Both exist as files and both carry
+  <meta name="robots" content="noindex, follow">, because they are structural shells with
+  no content in them yet. Listing a noindex URL in a sitemap is a contradictory
+  instruction — you are asking Google to crawl something you have told it not to index.
+  Add each one here, and remove its noindex, on the day it holds real content. Not before.
+
+  /blog/ WAS IN THAT LIST AND IS NOW OUT OF IT. Its noindex was removed once it held nine
+  real posts across three subject sections. If posts are ever removed and it drops back to
+  a page of headings with nothing under them, put the noindex back and delete its block
+  from this file at the same time. The two changes always travel together.
+
+  ALSO ABSENT: <changefreq>. Google has said it ignores it. It is a field that invites you
+  to lie about how often you update, so leaving it out costs nothing.
+
+  <priority> is a weak hint at best and is only meaningful relative to the other URLs in
+  this file. It is set here to reflect the actual commercial order of the site rather than
+  to game anything: homepage, then the diagnostic entry point, then the services most
+  likely to be bought, then the supporting pages, then the writing.
+
+  THE NINE POSTS ARE ALL SET TO THE SAME PRIORITY, on purpose. The ranking argument in
+  this file is commercial order, and no post is a thing anybody buys. Ranking them against
+  each other would be inventing a preference the site does not have. If one post turns out
+  to drive enquiries, raise that one and say why in a comment.
+
+  WHEN YOU CHANGE A PAGE: update its <lastmod> to the real date of the change. A file
+  where every date is identical and never moves is treated as noise. A file where the dates
+  track real edits is used.
+
+  DATES BELOW ARE REAL: 2026-08-25 is the original build, 2026-08-27 is the blog wave —
+  the nine new posts, the rebuilt blog index, and the two money pages that gained links
+  down into their clusters. They will stop being honest the first time you edit a page
+  without touching this file.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Entity hub and money page. Model 1: there is no /seo-services/ page; this is it. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Diagnostic entry point. Most engagements start here, so it ranks second.
+       Edited 2026-08-27: gained a section linking down to its three cluster posts. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/seo-audit/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Highest local commercial intent for a Kathmandu business.
+       Edited 2026-08-27: gained a section linking down to its three cluster posts. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/local-seo/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Six remaining service pages. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/technical-seo/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/content-seo/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/ecommerce-seo/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/link-building/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/ai-search-visibility/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- /seo-training/ is listed but MUST NOT BE PUBLISHED until its format, dates and
+       fees are filled in. If you are uploading before then, delete this block and the
+       page file together. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/seo-training/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Supporting pages. /pricing/ outranks /about/ because it converts. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/pricing/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/about/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/contact/</loc>
+    <lastmod>2026-08-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Blog index. Rebuilt 2026-08-27 from a noindex shell into a curated index of nine
+       posts, organised by subject rather than by date. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Diagnosis cluster. Each of these links up to /seo-audit/ and to nothing else
+       commercial. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/traffic-but-no-enquiries/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/common-seo-mistakes-nepali-websites/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/what-seo-audit-checks/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Local search cluster. Each of these links up to /local-seo/ and to nothing else
+       commercial. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/not-showing-google-maps-kathmandu/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/how-kathmandu-customers-search/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/how-google-ranks-local-businesses/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Buying SEO. /blog/seo-cost-nepal/ links up to /pricing/, /blog/how-long-seo-takes/
+       to the homepage, /blog/measure-seo-results/ to /seo-audit/. The cost post carries
+       no prices and no conversion widget on purpose — read the comment in its file before
+       editing it, and if it ever outranks /pricing/ for commercial price queries,
+       consolidate the two rather than differentiating further. -->
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/seo-cost-nepal/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/how-long-seo-takes/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://seoexpertkathmandu.com/blog/measure-seo-results/</loc>
+    <lastmod>2026-08-27</lastmod>
+    <priority>0.4</priority>
+  </url>
+
+</urlset>

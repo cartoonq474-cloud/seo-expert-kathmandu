@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seoexpertkathmandu.com/sitemap.xml
+
+# Everything is allowed, on purpose, and that includes the AI crawlers — GPTBot,
+# ClaudeBot, PerplexityBot, Google-Extended and the rest. Blocking them is a
+# defensible choice for a publisher whose product is its archive. It is a bad
+# choice for a consultancy that sells AI search visibility, because a site those
+# crawlers cannot read is a site they cannot cite. See /ai-search-visibility/.
+#
+# /blog/, /case-studies/ and /reviews/ are NOT blocked here. They are kept out of
+# the index with a noindex meta tag instead, which requires that crawlers be able
+# to fetch them and read the tag. Disallowing them in this file would hide the
+# noindex and could leave the bare URLs in search results anyway.
+#
+# Do not add a Crawl-delay line. Google ignores it, and the pages are static.

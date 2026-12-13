@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="680" viewBox="0 0 600 680" fill="none">
+<title>Portrait placeholder for Bishal Oli</title>
+<desc>A clearly marked monogram composition reserving space for an authentic professional portrait.</desc>
+<defs><linearGradient id="p" x1="100" y1="100" x2="520" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#E9F9F4"/><stop offset="1" stop-color="#A4D5C5"/></linearGradient><linearGradient id="a" x1="210" y1="150" x2="450" y2="590"><stop stop-color="#1F5C4D"/><stop offset="1" stop-color="#103F33"/></linearGradient></defs>
+<path d="M90 680V275a210 210 0 0 1 420 0v405H90Z" fill="url(#p)"/>
+<path d="M112 680V278a188 188 0 0 1 376 0v402" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<circle cx="300" cy="338" r="145" fill="url(#a)"/>
+<circle cx="300" cy="338" r="157" stroke="#1F5C4D" stroke-opacity=".24"/>
+<text x="297" y="389" text-anchor="middle" font-family="Georgia,serif" font-size="150" fill="#E4F6ED">B.</text>
+<rect x="158" y="500" width="284" height="66" rx="14" fill="#F7FCFA"/>
+<text x="300" y="529" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#1F5C4D" font-weight="600">YOUR PORTRAIT HERE</text>
+<text x="300" y="552" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#4D665E">Authentic photograph to be supplied</text>
+</svg>
