@@ -4,10 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { syncBlog } from './sync-blog.mjs';
+import { syncChrome } from './sync-chrome.mjs';
 
 // Build a separate client preview; production URLs and local source stay intact.
 const root = fileURLToPath(new URL('../', import.meta.url));
 await syncBlog({ root, updateSitemap: false });
+await syncChrome({ root });
 const output = path.join(root, '_site');
 const base = '/seo-expert-kathmandu';
 const prefix = value => value.startsWith('/') && !value.startsWith('//')
@@ -32,6 +34,7 @@ assert.equal((previewHtml('<head><meta name="robots" content="index, follow">').
 
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 const files = tracked.filter(file =>
+  !file.startsWith('includes/') &&
   !path.basename(file).startsWith('_') && (
     file.endsWith('.html') ||
     (file.startsWith('assets/') && /\.(css|js|svg|png|jpe?g|webp|gif|ico|woff2?|mp4|webm|pdf)$/i.test(file)) ||
