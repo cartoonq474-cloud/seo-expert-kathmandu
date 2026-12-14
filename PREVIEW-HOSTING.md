@@ -16,6 +16,6 @@ search-engine request, not an access restriction. Preview content may still
 contain marked sample reviews or other unfinished content. This deployment is
 for client review, not a claim that every page is production-ready.
 
-The enquiry form retains its existing FormSubmit integration. Owner email
-activation and actual inbox delivery still need to be confirmed; deployment
-does not itself verify email delivery. See CONTACT-FORM.md.
+The enquiry forms on the homepage and `/contact/` use Web3Forms (`assets/enquiry-form.js`
+with native POST fallback). Check inbox delivery at `bishaloli610@gmail.com` after
+deployment; building or deploying does not itself verify email delivery. See CONTACT-FORM.md.

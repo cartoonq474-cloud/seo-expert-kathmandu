@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seoexpertkathmandu.com/sitemap.xml
+Sitemap: https://www.seoexpertkathmandu.com/sitemap.xml
 
 # Everything is allowed, on purpose, and that includes the AI crawlers — GPTBot,
 # ClaudeBot, PerplexityBot, Google-Extended and the rest. Blocking them is a

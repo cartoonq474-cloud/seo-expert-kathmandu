@@ -3,7 +3,7 @@ import fsSync from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE_ORIGIN = 'https://seoexpertkathmandu.com';
+const SITE_ORIGIN = 'https://www.seoexpertkathmandu.com';
 const DEFAULT_IMAGE = '/assets/blog/default-cover.png';
 
 const decodeHtml = str => String(str || '')

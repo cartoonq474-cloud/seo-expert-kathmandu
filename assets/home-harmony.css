@@ -237,6 +237,11 @@
 .home-harmony .enquiry-select select{appearance:none;padding-right:42px}
 .home-harmony .enquiry-select::after{content:"";position:absolute;width:8px;height:8px;right:19px;top:19px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);pointer-events:none}
 .home-harmony .enquiry-form .button{cursor:pointer;font-size:1rem}
+.home-harmony .enquiry-form .button:disabled{opacity:.7;cursor:wait}
+.home-harmony .enquiry-status[hidden]{display:none}
+.home-harmony .enquiry-status{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:0.875rem;line-height:1.55;font-weight:500}
+.home-harmony .enquiry-status[data-state="success"]{background:#eaf6f0;border:1px solid #9ecbb8;color:#103f33}
+.home-harmony .enquiry-status[data-state="error"]{background:#fdf2f2;border:1px solid #e7b5b5;color:#7f1d1d}
 .home-harmony .enquiry-form .enquiry-delivery{font-size:0.8125rem;line-height:1.6;color:var(--muted);margin:15px 0 0}
 .home-harmony .enquiry-delivery a{text-decoration:underline;text-underline-offset:3px}
 /* Compact enquiry layout: keep readable controls, not a fixed-height scroller. */

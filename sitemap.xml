@@ -44,7 +44,7 @@
 
   <!-- Entity hub and money page. Model 1: there is no /seo-services/ page; this is it. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/</loc>
+    <loc>https://www.seoexpertkathmandu.com/</loc>
     <lastmod>2026-08-25</lastmod>
     <priority>1.0</priority>
   </url>
@@ -52,7 +52,7 @@
   <!-- Diagnostic entry point. Most engagements start here, so it ranks second.
        Updated 2026-12-14: redesigned under Harmony UI with scope-based quote tiers. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/seo-audit/</loc>
+    <loc>https://www.seoexpertkathmandu.com/seo-audit/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
@@ -60,34 +60,34 @@
   <!-- Highest local commercial intent for a Kathmandu business.
        Updated 2026-12-14: redesigned under Harmony UI, preserving 4/5 cluster link budget. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/local-seo/</loc>
+    <loc>https://www.seoexpertkathmandu.com/local-seo/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
 
   <!-- Six remaining service pages. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/technical-seo/</loc>
+    <loc>https://www.seoexpertkathmandu.com/technical-seo/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/content-seo/</loc>
+    <loc>https://www.seoexpertkathmandu.com/content-seo/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/ecommerce-seo/</loc>
+    <loc>https://www.seoexpertkathmandu.com/ecommerce-seo/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/link-building/</loc>
+    <loc>https://www.seoexpertkathmandu.com/link-building/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/ai-search-visibility/</loc>
+    <loc>https://www.seoexpertkathmandu.com/ai-search-visibility/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
@@ -95,34 +95,34 @@
   <!-- /seo-training/ resolved 2026-12-14 as bespoke 1-to-1 mentoring & in-house team coaching
        with no public batch cohorts or fixed pricing; Service schema used. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/seo-training/</loc>
+    <loc>https://www.seoexpertkathmandu.com/seo-training/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
 
   <!-- Supporting pages. /pricing/ outranks /about/ because it converts. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/pricing/</loc>
+    <loc>https://www.seoexpertkathmandu.com/pricing/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/case-studies/</loc>
+    <loc>https://www.seoexpertkathmandu.com/case-studies/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/reviews/</loc>
+    <loc>https://www.seoexpertkathmandu.com/reviews/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/about/</loc>
+    <loc>https://www.seoexpertkathmandu.com/about/</loc>
     <lastmod>2026-08-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/contact/</loc>
+    <loc>https://www.seoexpertkathmandu.com/contact/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
@@ -130,7 +130,7 @@
   <!-- Blog index. Rebuilt 2026-08-27 from a noindex shell into a curated index of nine
        posts, organised by subject rather than by date. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.5</priority>
   </url>
@@ -138,17 +138,17 @@
   <!-- Diagnosis cluster. Each of these links up to /seo-audit/ and to nothing else
        commercial. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/traffic-but-no-enquiries/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/traffic-but-no-enquiries/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/common-seo-mistakes-nepali-websites/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/common-seo-mistakes-nepali-websites/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/what-seo-audit-checks/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/what-seo-audit-checks/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
@@ -156,17 +156,17 @@
   <!-- Local search cluster. Each of these links up to /local-seo/ and to nothing else
        commercial. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/not-showing-google-maps-kathmandu/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/not-showing-google-maps-kathmandu/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/how-kathmandu-customers-search/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/how-kathmandu-customers-search/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/how-google-ranks-local-businesses/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/how-google-ranks-local-businesses/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
@@ -177,17 +177,17 @@
        editing it, and if it ever outranks /pricing/ for commercial price queries,
        consolidate the two rather than differentiating further. -->
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/seo-cost-nepal/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/seo-cost-nepal/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/how-long-seo-takes/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/how-long-seo-takes/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://seoexpertkathmandu.com/blog/measure-seo-results/</loc>
+    <loc>https://www.seoexpertkathmandu.com/blog/measure-seo-results/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.4</priority>
   </url>

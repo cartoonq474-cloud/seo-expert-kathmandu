@@ -635,6 +635,37 @@
   min-height: 52px;
 }
 
+.contact-page .ct-submit-btn:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.contact-page .ct-form-status[hidden] {
+  display: none;
+}
+
+.contact-page .ct-form-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.contact-page .ct-form-status[data-state="success"] {
+  background: #eaf6f0;
+  border: 1px solid #9ecbb8;
+  color: var(--deep);
+}
+
+.contact-page .ct-form-status[data-state="error"] {
+  background: #fdf2f2;
+  border: 1px solid #e7b5b5;
+  color: #7f1d1d;
+}
+
 .contact-page .ct-delivery-note {
   margin: 14px 0 0;
   font-size: 0.8125rem;
