@@ -2,7 +2,6 @@
 .home-harmony .seo-timeline{padding:66px 0;background:#eaf3ef}
 .seo-timeline-panel{background:#fff;border:1px solid #e0eae4;border-radius:30px;padding:46px 42px 36px}
 .seo-timeline-heading{text-align:center;max-width:760px;margin:0 auto}
-.home-harmony .seo-timeline-heading .kicker{background:transparent;padding:0;margin-bottom:14px;font-size:.875rem;color:var(--green)}
 .home-harmony .seo-timeline-heading h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.14;letter-spacing:-.045em;margin:0 0 16px}
 .seo-timeline-heading h2 span{color:var(--green)}
 .seo-timeline-heading>p{font-size:1.125rem;font-weight:550;line-height:1.5;color:var(--ink)}

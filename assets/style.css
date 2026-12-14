@@ -238,6 +238,7 @@ summary:focus-visible {
   text-decoration: none;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
+  white-space: nowrap;
 }
 .nav a:hover { border-bottom-color: var(--rule-strong); }
 .nav a[aria-current="page"] {
@@ -278,7 +279,7 @@ summary:focus-visible {
 @media (max-width: 40rem) {
   .masthead { position: static; }
   .masthead__in { gap: .5rem 1rem; }
-  .nav { flex-basis: 100%; order: 2; gap: 0 1.15rem; }
+  .nav { flex-basis: 100%; order: 2; gap: .15rem 1rem; }
   /* 24px was the measured tap height, 44px is the minimum. Padding,
      not line-height — line-height does not grow the hit box of an
      inline-level box. .75rem measures 50px; .62rem measured 41px. */
@@ -336,21 +337,18 @@ h4 {
   margin: 1.5rem 0 .25rem;
 }
 
-/* Eyebrow. Names the section's job in the site's own vocabulary,
-   set in the shared interface face rather than a separate font. Brand green,
-   not crimson: there are twenty-odd of these across the site and
-   crimson has to stay rare enough to still mean "problem". */
-.eyebrow {
-  font-family: var(--util);
-  font-size:0.75rem;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  color: var(--brand);
-  margin: 0 0 .55rem;
-  font-weight: 500;
-}
-
 p { margin: 0 0 1.15rem; }
+
+/* Useful dates and caveats remain ordinary text, not decorative overlines. */
+p.context-note {
+  font-family: var(--body);
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 1rem;
+}
 
 /* The lead is the extractive answer — the passage a search
    engine or an assistant lifts. Set larger so a human lifts it
@@ -549,7 +547,6 @@ td.num { font-family: var(--util); font-size:.875rem; white-space: nowrap; }
 }
 .panel > h3, .panel > h4 { margin-top: 0; }
 .panel--flag { background: var(--signal-tint); border-color: #e8c3ca; }
-.panel--flag .eyebrow { color: var(--signal); }
 
 /* Verification note. Green because it marks the one thing this
    brand sells: a claim the reader can go and check. */
@@ -561,7 +558,6 @@ td.num { font-family: var(--util); font-size:.875rem; white-space: nowrap; }
   font-size:1.0625rem;
 }
 .verify p:last-child { margin-bottom: 0; }
-.verify .eyebrow { color: var(--verify); }
 
 /* ---------- CTA — visually separated from main content ----------
    Rule 79: promotional elements must not blend into
@@ -575,7 +571,6 @@ td.num { font-family: var(--util); font-size:.875rem; white-space: nowrap; }
 }
 .cta h2, .cta h3 { color: #fff; margin: 0 0 .5rem; font-size:1.3rem; }
 .cta p { color: #c4cad1; margin-bottom: 1.1rem; }
-.cta .eyebrow { color: #e78a9b; }
 .cta a { color: #fff; }
 
 .btn {
@@ -890,8 +885,6 @@ section { scroll-margin-top: 6rem; }
 .band--brand h1, .band--brand h2, .band--brand h3,
 .band--ink h1, .band--ink h2, .band--ink h3 { color: #fff; }
 .band--brand .lead { color: #cfe3da; }
-.band--brand .eyebrow { color: var(--brand-soft); }
-.band--ink .eyebrow { color: #9fb3ad; }
 .band--ink p { color: #c4cad1; }
 .band--brand a, .band--ink a { color: #fff; }
 .band--brand .btn--ghost { border-color: rgba(255,255,255,.42); }
@@ -1229,7 +1222,7 @@ a.card--link:hover .card__more { color: var(--brand-deep); }
 
    That scope is load-bearing, not tidiness. This stylesheet is
    shared by fifteen pages and the classes below are everywhere:
-   .eyebrow has fifty-odd uses, .btn forty-odd, .checks thirty-odd.
+   Buttons, checklists and panels are reused across document pages.
    A display type scale written unscoped would silently reset all
    fourteen document pages — which are documents, and should go on
    reading like documents.
@@ -1369,19 +1362,6 @@ a.card--link:hover .card__more { color: var(--brand-deep); }
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
-}
-.home .hero .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  margin-bottom: 1.1rem;
-}
-.home .hero .eyebrow::before {
-  content: "";
-  width: 2.25rem;
-  height: 2px;
-  background: var(--brand);
-  flex: none;
 }
 
 /* The green block. It reaches the right edge of the window without
@@ -1707,3 +1687,27 @@ a.card--link:hover .card__more { color: var(--brand-deep); }
    pages set their h2 at 32px and are fine; this shell is not. */
 .home .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); }
 @media (max-width: 56rem) { .home .duo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- blog post featured cover image ---------- */
+.post-cover {
+  margin: 1.5rem 0 1.85rem;
+  border: 1px solid var(--brand-edge);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--brand-tint);
+  box-shadow: 0 8px 24px rgba(11, 39, 33, .06);
+}
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.post-cover figcaption {
+  padding: .65rem 1rem;
+  font-size: .8125rem;
+  color: var(--ink-mid);
+  border-top: 1px solid var(--brand-edge);
+  background: var(--paper);
+}

@@ -340,3 +340,65 @@ The New Baneshwor clinic, Thamel trekking company and Putalisadak education cons
 The measurement strip explains profile call-button clicks, direction requests, website traffic attribution and enquiry/appointment records, with setup-dependent qualification and an official Google Business Profile measurement reference. It distinguishes clicks from completed calls and direction requests from actual visits. The CTA links to #enquiry.
 
 Passed browser checks at 1440, 1024, 768, 390 and 320px: no page overflow or clipped text, three scenarios, four measurement items, correct section order, unique IDs and removal of the original dropdown. Case-study and enquiry links work by keyboard; all examples remain visible without JavaScript. No browser errors. Visually reviewed desktop and mobile screenshots. Evidence: ../.checks/local-expertise-report.json, local-expertise-1440.png and local-expertise-390.png. Local preview only; not published.
+
+
+## Standalone Case Studies hub, SEO activation, and site-wide nav/footer rollout — December 14, 2026
+
+Rebuilt `/case-studies/` from the former `noindex` legacy shell into a full Harmony-aligned hub page (`case-studies/index.html`) styled by strictly scoped `assets/case-studies-page.css` and progressively enhanced with `assets/case-studies-page.js`. Preserved the pre-change files in `../.backups/case-studies-redesign-20261214/`.
+
+The page documents all five existing engagements without inventing baselines, dates, quotes, or percentage growth from zero: Nepal Intrepid Treks (39 reported monthly organic-search enquiries, Dec 2025–ongoing), Heaven Himalaya (56 reported monthly organic-search enquiries, Aug 2026–ongoing), plus the three anonymised e-commerce, B2B SaaS, and finance publisher cases. All four original unedited screenshots (`nepal-intrepid-enquiries.png`, `heaven-himalaya-enquiries.png`, `ecommerce-gsc-before.png`, `ecommerce-gsc-after.png`) include both an accessible `<dialog>` enlargement view and direct full-size file links, alongside explicit measurement limits and confounding-factor disclosures.
+
+Updated `/case-studies/` metadata (`<title>` 53 chars, `robots` set to `index, follow, max-image-preview:large`, canonical, Open Graph/Twitter tags) and JSON-LD (`CollectionPage`, `BreadcrumbList`, `ItemList` with 5 items, and `FAQPage` matching the 6 visible FAQs 1:1, with zero `Review`/`Rating`/`AggregateRating` markup). Added `https://seoexpertkathmandu.com/case-studies/` to `sitemap.xml` (24 indexed URLs total).
+
+Added `Case Studies` (`/case-studies/`) to both the header navigation and footer across all 25 HTML files (`index.html`, `about`, `pricing`, `contact`, `blog`, `reviews`, `case-studies`, all 8 service pages, all 9 blog posts, and `blog/_template.html`), replaced `/#results` with `/case-studies/` in the modern footer's Explore column, linked `/case-studies/` from the homepage `#results` CTA bar and `/reviews/` closing CTA, and refined responsive nav wrapping in `landing.css`, `home-harmony.css`, `about-page.css`, `blog-index.css`, `reviews-page.css`, and `style.css`.
+
+Verified with `../.checks/case-studies-page-check.cjs` in headless Chrome (`failures: []`): 0px horizontal overflow, 0 clipped elements, and ≥44px touch targets at 1440, 1024, 768, 390, and 320px; Bricolage Grotesque and Inter font rendering; working sector filters, lightbox open/close, FAQ toggles, and full no-JS availability; zero header/footer overflow across tested modern and legacy routes at 1440, 390, and 320px. Local preview only; not published.
+
+
+## Harmony Pricing Page Redesign, SEO/Schema Upgrade, and UTF-8 Cleanup — December 14, 2026
+
+Rebuilt `/pricing/` (`pricing/index.html`) to match the Harmony visual system (`typography.css`, `landing.css`, scoped `assets/pricing-page.css`, and progressive-enhancement `assets/pricing-page.js`), saving the prior file in `../.backups/pricing-redesign-20261214/`.
+
+Retained all six exact monthly engagement packages, IDs, NPR rates, inclusions, and exclusions (`#consultation` NPR 40,000, `#starter` NPR 50,000+, `#growth` NPR 80,000 featured, `#advanced` NPR 100,000, `#content` NPR 125,000, `#enterprise` NPR 150,000–250,000), along with the no-guarantee and no-free-audit policies. Added a summary metrics card, interactive fit filter (`All plans`, `Strategy only`, `Ongoing management`, `Content & scale`), a scrollable side-by-side 6-plan comparison table, a dedicated One-Off SEO Audit vs. GrowZari White-Label SEO split section, scope/cost-factor cards linking to `/blog/seo-cost-nepal/` and `/seo-audit/`, a 4-column dark-green indicative timeline with Google Search Central's timing reference, and 7 buyer FAQs.
+
+Updated `/pricing/` metadata (`<title>` 53 chars, Open Graph/Twitter `summary_large_image`), `sitemap.xml` (`lastmod` `2026-12-14`), and JSON-LD (`WebSite`, `Person`, `Organization`, `ProfessionalService` with `areaServed` aligned to Nepal, US, UK, Germany, Australia, Portugal, `WebPage`, `BreadcrumbList`, `OfferCatalog` with all 6 NPR offers, and `FAQPage` matching the 7 visible FAQs 1:1, with zero `Review`/`Rating`/`AggregateRating` markup).
+
+Repaired UTF-8 mojibake across all 19 affected HTML files (`blog/index.html` via `scripts/sync-blog.mjs` and the 18 legacy HTML files via CP1252-to-UTF-8 restoration), verified 0 remaining encoding issues across all 25 HTML files.
+
+Verified with `../.checks/pricing-page-check.cjs` in headless Chrome (`failures: []`): 0px horizontal overflow, 0 clipped text, ≥44px touch targets, and proper comparison-table containment across 1440, 1024, 768, 390, and 320px; Bricolage Grotesque & Inter webfonts; interactive filters, FAQ toggles, and full no-JS fallback. Local preview only; not published.
+
+
+## Harmony Contact Page Redesign, Live Form, Map & Schema Upgrade — December 14, 2026
+
+Rebuilt `/contact/` (`contact/index.html`) to match the Harmony visual system (`typography.css`, `landing.css`, scoped `assets/contact-page.css`, and progressive-enhancement `assets/contact-page.js`), saving the prior snapshot in `../.backups/contact-redesign-20261214/`.
+
+Added a split hero with direct phone/email/Maps details and social profile links, an overlapping quick-channel and section-jump bar, the FormSubmit project enquiry form (`#enquiry-form`, matching `CONTACT-FORM.md` with `_subject`, `_template`, `_honey`, required validation, 16px+ mobile inputs, privacy link, and direct email fallback), a brief-preparation checklist with password-safety reminder, and the verified Google Business Profile map embed (`#location-map`).
+
+Retained all three site-wide anchor entry points (`#audit`, `#consultation`, `#project`) as dedicated cards with progressive-enhancement `"Pre-fill ... in form"` controls, direct `mailto:` draft links, and explicit no-free-audit / no-confirmed-booking disclosures. Added a 4-stage dark-green `"What happens next"` process band, 6 buyer FAQs, and a closing panel linking to `/pricing/` and `/case-studies/`.
+
+Updated `/contact/` metadata (`<title>` 57 chars, Open Graph/Twitter `summary_large_image`), `sitemap.xml` (`lastmod` `2026-12-14`), and JSON-LD (`WebSite`, `Person` with `sameAs`, `Organization`, `ProfessionalService` with `areaServed` aligned to Nepal, US, UK, Germany, Australia, Portugal, `ContactPage`, `BreadcrumbList`, and `FAQPage` matching the 6 visible FAQs 1:1, with zero `Review`/`Rating`/`AggregateRating` markup).
+
+Verified with `../.checks/contact-page-check.cjs` in headless Chrome (`failures: []`): 0px horizontal overflow, 0 clipped elements, ≥44px touch targets, and ≥16px form inputs across 1440, 1024, 768, 390, and 320px; Bricolage Grotesque & Inter fonts; working service pre-fill buttons, hash pre-selection, FAQ toggles, and full no-JS fallback. Local preview only; not published.
+
+
+## Harmony Redesign & SEO/Schema Upgrade Across All 8 Service Pages — December 14, 2026
+
+Rebuilt all eight service pages (`/local-seo/`, `/seo-audit/`, `/technical-seo/`, `/content-seo/`, `/ecommerce-seo/`, `/link-building/`, `/ai-search-visibility/`, and `/seo-training/`) under the unified `body.service-page` visual system (`typography.css`, `landing.css`, and strictly scoped `assets/service-page.css`) with zero inline styles and no new JavaScript required. Saved pre-change snapshots of all eight files in `../.backups/service-pages-redesign-20261214/`.
+
+Each page features the sticky 7-link Harmony header (with `Services` highlighted active via `aria-current="page"`), split hero with service-specific vector artwork, 4-metric summary highlight strip + anchor jump bar, editorial two-column sticky split sections, structured workstream cards, dark green boundary/exclusion sections, keyboard-scrollable timeline/diagnostics tables, native `<details>` FAQ grids, dark green closing CTAs, and the canonical 3-column Harmony footer.
+
+Resolved legacy placeholders without inventing prices, dates, or fake credentials:
+- **`/seo-audit/`** (formerly 6 `.fill` placeholders): Replaced with transparent site-size scope and quoting tiers aligned with `/pricing/` and `/contact/` (no free audit, bespoke NPR quote provided upfront before commitment).
+- **`/seo-training/`** (formerly 15 `.fill` placeholders): Positioned cleanly as bespoke 1-to-1 mentoring and private in-house team SEO coaching scheduled around client sites in Kathmandu, online, or hybrid—keeping `Service` schema rather than premature `Course` schema, with honest disclaimers (no job guarantee, no employer-facing accredited certificate).
+- **`/ai-search-visibility/`**: Updated freshness review notice from August 2026 to December 2026 (`dateModified: 2026-12-14`) alongside the verified 7-agent AI crawler table (`OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`, `Bingbot`).
+
+Updated all `<title>` tags (`44–58` chars), `<meta name="description">` (`138–153` chars), `og:image` / `twitter:image` (`summary_large_image`), `robots` (`index, follow, max-snippet:-1, max-image-preview:large`), `theme-color`, `favicon.svg`, `sitemap.xml` (`lastmod: 2026-12-14` across all 8 service URLs), and JSON-LD `@graph` (`WebSite`, `Person`, `Organization`, `ProfessionalService`, `WebPage`, `BreadcrumbList`, `Service`, and `FAQPage` matching all 6 visible FAQs 1:1 per page with zero `Review`/`Rating`/`AggregateRating` markup). Preserved exact internal prose link budgets (`/local-seo/` 4/5, `/seo-audit/` 5/5, `/technical-seo/` 2/5, `/content-seo/` 2/5, and 1/5 across `/ecommerce-seo/`, `/link-building/`, `/ai-search-visibility/`, `/seo-training/`).
+
+Verified across all 8 service pages × 5 viewports (`1440`, `1024`, `768`, `390`, `320`) with `../.checks/service-pages-check.cjs` (`failures: []`): 0px horizontal overflow, 0 clipped headings/buttons, ≥44px interactive touch targets, verified `Bricolage Grotesque` + `Inter` font rendering, working interactive FAQ toggles, full no-JS rendering on sampled pages, zero `.fill` placeholders, zero mojibake, zero inline styles, zero console/network errors, and visual screenshot review across desktop fold and mobile captures. Local preview only; not published.
+
+
+## Site-Wide Verification & `_site/` Preview Rebuild — December 14, 2026
+
+Updated `scripts/build-pages.mjs` to clean `_site/` before rebuilding and prefix/verify `data-lightbox-src` attributes for `/seo-expert-kathmandu/` preview paths, and registered `assets/contact-page.css`, `assets/contact-page.js`, `assets/pricing-page.css`, `assets/pricing-page.js`, and `assets/service-page.css` with `git add -N` so `git ls-files` includes them in preview builds. Also resolved a `22px` horizontal overflow on `/reviews/` at `320px` in `assets/reviews-page.css` (`flex-wrap: wrap` on `.rv-gbp-top` and `.rv-platform-top`, `minmax(0, 1fr)` on single-column mobile grids).
+
+Rebuilt `_site/` via `node scripts/build-pages.mjs` (`Built 24 preview pages; verified 943 internal references`) and verified all 24 published routes plus 11 `_site/` preview routes with `../.checks/site-wide-check.cjs` (`failures: []`): 1:1 `sitemap.xml` coverage across all 24 pages, 616 verified internal links and `#fragment` targets, zero UTF-8 mojibake, zero `.fill` placeholders, valid JSON-LD with zero `Review`/`Rating`/`AggregateRating`/`Course` `@type` nodes, `0px` horizontal overflow and `0` clipped headings/buttons across `1440`, `390`, and `320px`, full image loading, and verified `/seo-expert-kathmandu/case-studies/` lightbox image opening (`naturalWidth: 1617`). Local preview only; not committed or pushed.

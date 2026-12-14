@@ -1,0 +1,1710 @@
+/* Harmony-aligned styles for /about/ only.
+   Scoped strictly under .about-page so landing.css, typography.css,
+   home-harmony.css, blog-index.css and other pages remain unaffected. */
+
+.about-page {
+  --paper: #f7fcfa;
+  --white: #fff;
+  --ink: #142f29;
+  --muted: #4d665e;
+  --green: #1f5c4d;
+  --deep: #103f33;
+  --sage: #eaf6f0;
+  --lime: #d4efe4;
+  --line: #d4e5dd;
+  --accent: #299e9a;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+.about-page h1 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.about-page .section {
+  padding: 78px 0;
+  scroll-margin-top: 108px;
+}
+
+.about-page .section[id],
+.about-page main [id] {
+  scroll-margin-top: 108px;
+}
+
+.about-page .section-sage {
+  background: var(--sage);
+}
+
+.about-page .section-paper {
+  background: var(--paper);
+}
+
+.about-page .button {
+  border-radius: 100px;
+  min-height: 48px;
+  padding: 13px 23px;
+  box-shadow: 0 4px 12px #103f3310;
+  font-size: 0.9375rem;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.about-page .button:hover {
+  transform: translateY(-1px);
+}
+
+.about-page .button-outline {
+  background: rgba(255, 255, 255, .72);
+  color: var(--green);
+  border-color: #9ec5b6;
+  box-shadow: none;
+}
+
+.about-page .button-outline:hover {
+  background: var(--white);
+  color: var(--deep);
+  border-color: var(--green);
+}
+
+.about-page .button-light {
+  background: #d2eddf;
+  border-color: #d2eddf;
+  color: var(--deep);
+  box-shadow: none;
+}
+
+.about-page .button-light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--deep);
+}
+
+.about-page .about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.about-page .about-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Top contact strip & sticky mint header ---------- */
+
+.about-page .contact-strip {
+  background: var(--deep);
+  color: #e4f3ec;
+  font-size: 0.8125rem;
+}
+
+.about-page .contact-strip .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  gap: 20px;
+}
+
+.about-page .contact-strip a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.about-page .contact-strip a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.about-page .contact-strip .strip-links {
+  display: flex;
+  gap: 25px;
+}
+
+.about-page .contact-strip :focus-visible {
+  outline-color: #d4e9ab;
+}
+
+.about-page .site-header {
+  background: #d3eee5f7;
+  border-color: #bad8cb;
+  backdrop-filter: blur(10px);
+}
+
+.about-page .header-inner {
+  min-height: 88px;
+  gap: 28px;
+}
+
+.about-page .brand strong {
+  font-size: 1.625rem;
+  letter-spacing: -1.2px;
+}
+
+.about-page .brand small {
+  font-size: 0.75rem;
+  letter-spacing: .025em;
+  text-transform: none;
+  margin-top: 5px;
+}
+
+.about-page .main-nav {
+  gap: 18px;
+}
+
+.about-page .header-cta {
+  font-size: 0.875rem;
+  min-height: 46px;
+  padding: 12px 19px;
+}
+
+/* ---------- 1. Editorial Split Hero ---------- */
+
+.about-page .about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0 86px;
+  background: radial-gradient(ellipse at 85% 8%, #b3e3d7 0%, transparent 52%),
+    linear-gradient(180deg, #d7f0e8 0%, #f1faf6 100%);
+  border-bottom: 1px solid #cce2d7;
+}
+
+.about-page .about-hero::before {
+  content: "";
+  position: absolute;
+  width: 820px;
+  height: 820px;
+  border-radius: 50%;
+  right: -220px;
+  top: -110px;
+  border: 1px solid #ffffff75;
+  background: #ffffff28;
+  pointer-events: none;
+}
+
+.about-page .about-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-page .about-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #3f594e;
+  margin-bottom: 26px;
+}
+
+.about-page .about-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #96bfb0;
+}
+
+.about-page .about-crumb a:hover {
+  border-color: var(--green);
+}
+
+.about-page .about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .82fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.about-page .about-hero-copy h1 {
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  line-height: 1.09;
+  max-width: 660px;
+}
+
+.about-page .about-hero-copy h1 span {
+  color: var(--green);
+}
+
+.about-page .about-hero-lead {
+  margin-top: 20px;
+  max-width: 580px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #365047;
+}
+
+.about-page .about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.about-page .about-socials-wrap {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #bdd9cc;
+}
+
+.about-page .about-socials-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #3f594e;
+  margin-bottom: 10px;
+}
+
+.about-page .about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-page .about-socials li {
+  margin: 0;
+}
+
+.about-page .social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid #bdd9cc;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+.about-page .social-pill:hover {
+  background: var(--white);
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+
+.about-page .social-pill svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.about-page .about-portrait {
+  position: relative;
+  margin: 0;
+  border-radius: 100px 24px 24px 24px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #c6e9da, #edf8f1);
+  border: 1px solid #b8d8ca;
+  box-shadow: 0 20px 48px #103f3314;
+}
+
+.about-page .about-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-page .about-portrait figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: var(--green);
+  color: #fff;
+}
+
+.about-page .about-portrait figcaption b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: -.02em;
+}
+
+.about-page .about-portrait figcaption span {
+  display: block;
+  font-size: 0.8125rem;
+  color: #d0e9dd;
+  margin-top: 2px;
+}
+
+.about-page .about-portrait-tag {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(212, 239, 228, .35);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #eefaf4;
+  white-space: nowrap;
+}
+
+/* ---------- 2. Bridging Summary & Jump Bar ---------- */
+
+.about-page .about-summary-band {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+  padding-bottom: 12px;
+}
+
+.about-page .about-summary-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px #103f330c;
+  overflow: hidden;
+}
+
+.about-page .about-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-page .about-metrics li {
+  margin: 0;
+  padding: 24px 22px;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.about-page .about-metrics li:last-child {
+  border-right: 0;
+}
+
+.about-page .about-metrics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  color: var(--green);
+}
+
+.about-page .about-metrics span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-page .about-metrics small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.about-page .about-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  background: #f3faf6;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .about-jump-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.about-page .about-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 100px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.about-page .about-jump-nav a:hover {
+  border-color: var(--green);
+  background: var(--sage);
+  color: var(--green);
+}
+
+/* ---------- 3. Founder Story & Overview ---------- */
+
+.about-page .about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 54px;
+  align-items: start;
+}
+
+.about-page .about-story-rail {
+  display: grid;
+  gap: 20px;
+}
+
+.about-page .about-callout-card {
+  padding: 24px;
+  background: var(--sage);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 20px 20px 0;
+}
+
+.about-page .about-callout-card h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 8px;
+}
+
+.about-page .about-callout-card p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #294c40;
+}
+
+.about-page .about-meta-card {
+  padding: 22px 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.about-page .about-meta-card h3 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.about-page .about-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-page .about-pill-group li {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: #f2f8f5;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-page .about-meta-card + .about-meta-card {
+  margin-top: 0;
+}
+
+.about-page .about-story-prose {
+  max-width: 66ch;
+}
+
+.about-page .about-story-prose h2 {
+  margin-bottom: 22px;
+}
+
+.about-page .about-story-prose p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+/* ---------- 4. Visual Career Timeline ---------- */
+
+.about-page .about-career-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.about-page .about-career-sticky {
+  position: sticky;
+  top: 112px;
+}
+
+.about-page .about-career-sticky h2 {
+  margin-bottom: 16px;
+}
+
+.about-page .about-qual-note {
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid #c8ded3;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.about-page .about-timeline {
+  position: relative;
+  list-style: none;
+  padding: 0 0 0 32px;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.about-page .about-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: 26px;
+  width: 2px;
+  background: #b9d4c7;
+}
+
+.about-page .timeline-item {
+  position: relative;
+  margin: 0;
+  padding: 26px 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px #103f3307;
+}
+
+.about-page .timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 30px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--green);
+}
+
+.about-page .timeline-item.is-current {
+  border-color: #9ec5b6;
+  box-shadow: 0 12px 30px #103f330f;
+}
+
+.about-page .timeline-item.is-current::before {
+  background: var(--green);
+  box-shadow: 0 0 0 5px #cce7dc;
+}
+
+.about-page .timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.about-page .timeline-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--sage);
+  color: var(--green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.about-page .timeline-item.is-current .timeline-date {
+  background: var(--green);
+  color: #fff;
+}
+
+.about-page .timeline-org {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.about-page .timeline-item h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.about-page .timeline-item p {
+  font-size: 0.9875rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.about-page .timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .timeline-tags li {
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: 100px;
+  background: #f4faf7;
+  border: 1px solid #d9e7e0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2f4f45;
+}
+
+/* ---------- 5. Dark Teal Research Showcase ---------- */
+
+.about-page .about-research-band {
+  background: radial-gradient(ellipse at 50% 10%, #235e50, transparent 65%), var(--deep);
+  color: #fff;
+}
+
+.about-page .about-research-band h2,
+.about-page .about-research-band h3 {
+  color: #fff;
+}
+
+.about-page .about-research-band .about-eyebrow {
+  color: #a3e1cb;
+}
+
+.about-page .about-research-band .about-eyebrow::before {
+  background: #a3e1cb;
+}
+
+.about-page .about-research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-page .about-research-copy h2 {
+  margin-bottom: 20px;
+}
+
+.about-page .about-research-copy p {
+  color: #d5e8df;
+  font-size: 1.03125rem;
+  line-height: 1.7;
+}
+
+.about-page .about-oversight-note {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(163, 225, 203, .26);
+}
+
+.about-page .about-oversight-note p {
+  font-size: 0.9375rem;
+  color: #e6f5ee;
+}
+
+.about-page .about-research-actions {
+  margin-top: 24px;
+}
+
+.about-page .about-research-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #b7f0d9;
+  text-underline-offset: 5px;
+}
+
+.about-page .about-research-link:hover {
+  color: #fff;
+}
+
+.about-page .about-research-cards {
+  display: grid;
+  gap: 20px;
+}
+
+.about-page .research-card {
+  padding: 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(163, 225, 203, .22);
+}
+
+.about-page .research-card-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #a3e1cb;
+  margin-bottom: 8px;
+}
+
+.about-page .research-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.about-page .research-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-page .research-pills li {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(16, 63, 51, .55);
+  border: 1px solid rgba(163, 225, 203, .28);
+  font-size: 0.8125rem;
+  color: #e9f7f0;
+}
+
+.about-page .about-research-band :focus-visible {
+  outline-color: #b3f0d8;
+}
+
+/* ---------- 6. Credentials, Specialized Training & Education ---------- */
+
+.about-page .about-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 34px;
+}
+
+.about-page .about-section-head h2 {
+  max-width: 620px;
+}
+
+.about-page .about-section-head > p {
+  max-width: 390px;
+  font-size: 0.96875rem;
+  color: var(--muted);
+}
+
+.about-page .cred-tier + .cred-tier {
+  margin-top: 42px;
+}
+
+.about-page .cred-tier-title {
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+}
+
+.about-page .cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-page .cert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px #103f3305;
+}
+
+.about-page .cert-badge {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--sage);
+  border: 1px solid #c4ded2;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.about-page .cert-card strong {
+  display: block;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.about-page .cert-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.about-page .cert-verification {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  background: #f4faf7;
+  border: 1px solid #c9dfd4;
+  border-left: 3px solid var(--green);
+  border-radius: 18px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.about-page .cert-verification strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.about-page .cert-verification span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.about-page .training-tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-page .training-track {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.about-page .training-track-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.about-page .training-track h4 {
+  font-size: 1.125rem;
+  margin-bottom: 14px;
+}
+
+.about-page .training-track ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-page .training-track li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.about-page .training-track li + li {
+  margin-top: 10px;
+}
+
+.about-page .training-track li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.about-page .status-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--sage);
+  border: 1px solid #c4ded2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  vertical-align: middle;
+}
+
+.about-page .education-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-page .edu-card {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-page .edu-level {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.about-page .edu-card h4 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.about-page .edu-card p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.about-page .self-learning-strip {
+  margin-top: 16px;
+  padding: 15px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.about-page .self-learning-strip strong {
+  color: var(--ink);
+}
+
+.about-page .evidence-note {
+  margin-top: 22px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 920px;
+}
+
+/* ---------- 7. Speaking, Community & Publications ---------- */
+
+.about-page .community-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.about-page .award-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.about-page .award-card {
+  padding: 20px;
+  background: var(--sage);
+  border: 1px solid #c3ddd1;
+  border-radius: 18px;
+}
+
+.about-page .award-year {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.about-page .award-card h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.about-page .award-card p {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.about-page .community-list-card {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.about-page .community-list-card h3 {
+  font-size: 1.1875rem;
+  margin-bottom: 14px;
+}
+
+.about-page .community-bullets {
+  margin: 0 0 20px;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.about-page .community-subhead {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 18px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .speaking-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-page .speaking-photo {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px #103f3309;
+}
+
+.about-page .speaking-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.about-page .speaking-photo figcaption {
+  padding: 13px 16px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.about-page .speaking-photo figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-page .publications-block {
+  margin-top: 52px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .publications-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.about-page .publications-head h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.about-page .publications-head p {
+  font-size: 0.96875rem;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.about-page .pub-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-page .pub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px #103f3306;
+}
+
+.about-page .pub-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.about-page .pub-card h4 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.about-page .pub-tag {
+  margin-top: auto;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: var(--sage);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* ---------- 8. Evaluation Standards ---------- */
+
+.about-page .standards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-page .standards-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.about-page .standards-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.about-page .standards-step {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.about-page .standards-card p {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+/* ---------- 9. Closing Panel & Dark Footer ---------- */
+
+.about-page .about-closing {
+  padding: 64px 0;
+  background: var(--paper);
+}
+
+.about-page .closing-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px 54px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 82% 14%, #9cd5c3, transparent 68%), #c5e9d9;
+}
+
+.about-page .closing-panel h2 {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  max-width: 580px;
+}
+
+.about-page .closing-panel p {
+  margin-top: 14px;
+  max-width: 560px;
+  color: #1f4f42;
+  font-size: 1.03125rem;
+}
+
+.about-page .closing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.about-page .closing-panel .text-link {
+  color: var(--deep);
+}
+
+.about-page .site-footer {
+  background: var(--deep);
+  color: #fff;
+  padding-top: 55px;
+}
+
+.about-page .site-footer .brand strong span {
+  color: #b5dfca;
+}
+
+.about-page .site-footer .brand small {
+  font-size: 0.75rem;
+}
+
+.about-page .site-footer p,
+.about-page .footer-bottom {
+  color: #c1d8cc;
+}
+
+.about-page .footer-grid h2 {
+  font-size: 0.875rem;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: #fff;
+}
+
+.about-page .footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.about-page .footer-links a:hover {
+  color: #d1f6e0;
+  text-decoration: underline;
+}
+
+.about-page .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.about-page .footer-socials li {
+  margin: 0;
+}
+
+.about-page .footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #d4efe4;
+  text-decoration: none;
+}
+
+.about-page .footer-socials a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.about-page .footer-bottom {
+  border-color: #56816e;
+  font-size: 0.8125rem;
+}
+
+.about-page .site-footer :focus-visible {
+  outline-color: #b3f0d8;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+
+@media (max-width: 1100px) {
+  .about-page .header-inner {
+    gap: 19px;
+  }
+
+  .about-page .main-nav {
+    gap: 14px;
+  }
+
+  .about-page .about-hero-grid {
+    gap: 32px;
+  }
+
+  .about-page .about-story-grid,
+  .about-page .about-career-layout,
+  .about-page .about-research-grid,
+  .about-page .community-grid,
+  .about-page .standards-grid {
+    gap: 34px;
+  }
+
+  .about-page .pub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-page .education-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .closing-panel {
+    padding: 38px 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-page .header-inner {
+    padding-top: 14px;
+    gap: 6px 18px;
+  }
+
+  .about-page .main-nav {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .about-page .section {
+    padding: 62px 0;
+  }
+
+  .about-page .about-hero-grid,
+  .about-page .about-story-grid,
+  .about-page .about-career-layout,
+  .about-page .about-research-grid,
+  .about-page .community-grid,
+  .about-page .standards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-portrait {
+    max-width: 440px;
+  }
+
+  .about-page .about-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .about-metrics li:nth-child(2) {
+    border-right: 0;
+  }
+
+  .about-page .about-metrics li:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-page .about-career-sticky {
+    position: static;
+  }
+
+  .about-page .about-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .about-page .about-section-head > p {
+    max-width: 100%;
+  }
+
+  .about-page .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .cert-verification {
+    grid-column: span 1;
+  }
+
+  .about-page .training-tracks {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .closing-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .about-page .section,
+  .about-page .section[id],
+  .about-page main [id] {
+    scroll-margin-top: 128px;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-page .contact-strip .container {
+    justify-content: center;
+    min-height: 30px;
+  }
+
+  .about-page .contact-strip .strip-links {
+    display: none;
+  }
+
+  .about-page .contact-strip {
+    font-size: 0.75rem;
+  }
+
+  .about-page .site-header {
+    position: static;
+    backdrop-filter: none;
+  }
+
+  .about-page .header-inner {
+    padding-top: 15px;
+    gap: 9px 10px;
+  }
+
+  .about-page .brand strong {
+    font-size: 1.375rem;
+  }
+
+  .about-page .header-cta {
+    font-size: 0.875rem;
+    padding: 12px 16px;
+  }
+
+  .about-page .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    padding-bottom: 6px;
+    font-size: 0.875rem;
+  }
+
+  .about-page .section,
+  .about-page .section[id],
+  .about-page main [id] {
+    scroll-margin-top: 20px;
+  }
+
+  .about-page .section {
+    padding: 48px 0;
+  }
+
+  .about-page .about-hero {
+    padding: 26px 0 64px;
+  }
+
+  .about-page .about-hero-copy h1 {
+    font-size: clamp(2.05rem, 8.8vw, 2.75rem);
+  }
+
+  .about-page .about-portrait figcaption {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .about-page .about-summary-band {
+    margin-top: -28px;
+  }
+
+  .about-page .about-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-metrics li {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+
+  .about-page .about-metrics li:last-child {
+    border-bottom: 0;
+  }
+
+  .about-page .about-jump-nav {
+    padding: 14px 16px;
+  }
+
+  .about-page .about-timeline {
+    padding-left: 26px;
+  }
+
+  .about-page .about-timeline::before {
+    left: 7px;
+  }
+
+  .about-page .timeline-item {
+    padding: 20px;
+  }
+
+  .about-page .timeline-item::before {
+    left: -26px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-page .cert-grid,
+  .about-page .education-grid,
+  .about-page .award-highlights,
+  .about-page .speaking-gallery,
+  .about-page .pub-grid,
+  .about-page .standards-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-closing {
+    padding: 40px 0;
+  }
+
+  .about-page .closing-panel {
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+
+  .about-page .footer-grid {
+    gap: 32px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-page .about-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-hero-actions .button {
+    width: 100%;
+  }
+
+  .about-page .closing-actions {
+    width: 100%;
+  }
+
+  .about-page .closing-actions .button {
+    width: 100%;
+  }
+
+  .about-page .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .button,
+  .about-page .social-pill,
+  .about-page .about-jump-nav a {
+    transition: none;
+  }
+
+  .about-page .button:hover,
+  .about-page .social-pill:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .about-page .contact-strip,
+  .about-page .about-jump-nav,
+  .about-page .closing-actions {
+    display: none;
+  }
+
+  .about-page .about-research-band {
+    background: #fff;
+    color: #000;
+  }
+
+  .about-page .about-research-band h2,
+  .about-page .about-research-band h3,
+  .about-page .about-research-band p,
+  .about-page .research-pills li {
+    color: #000;
+    border-color: #999;
+    background: #fff;
+  }
+
+  .about-page .section {
+    padding: 24px 0;
+  }
+}

@@ -88,6 +88,7 @@
 .cr-dialog-copy{padding:28px}
 .home-harmony .cr-dialog-copy h3{margin:0 0 12px;font-size:1.4375rem}
 .cr-dialog-copy p{font-size:1rem;line-height:1.7;color:var(--muted);margin:0 0 22px}
+.cr-section-foot{display:flex;justify-content:center;margin-top:26px}
 @media(min-width:1500px){.cr-video{flex-basis:340px;width:340px}}
 @media(max-width:1000px){.cr-text-card{flex-basis:calc((100% - 22px)/2)}}
 @media(max-width:620px){.cr-text-card{flex-basis:94%;padding:23px 21px}.cr-review-list{gap:16px}.cr-card-top{gap:12px}.cr-rating svg{width:19px;height:19px}.cr-platform-mark:has(.cr-brand-trustpilot){width:104px}.cr-platform-mark .cr-brand-trustpilot{width:88px}.cr-platform-tabs .cr-brand-trustpilot{width:88px}.cr-reviewer{gap:8px}.cr-collection-toolbar{margin-top:14px}.cr-card-preview{font-size:.625rem}}

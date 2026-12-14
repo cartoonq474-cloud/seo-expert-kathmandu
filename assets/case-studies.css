@@ -72,6 +72,7 @@
 #results .cs-next p{font-size:.875rem;line-height:1.7;color:var(--muted);margin:0}
 #results .cs-next strong{font-size:1.0625rem;font-weight:600;color:var(--ink)}
 #results .cs-next .button{flex-shrink:0}
+#results .cs-next-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;flex-shrink:0}
 #results .cs-footnote{font-size:.75rem;line-height:1.7;color:var(--muted);margin:18px 0 0}
 #results :is(a,summary):focus-visible{outline:3px solid #227857;outline-offset:4px}
 @media(max-width:1100px){
@@ -129,6 +130,7 @@
   #results .cs-secondary>p{font-size:.875rem}
   #results .cs-context-captures{grid-template-columns:1fr}
   #results .cs-next{flex-direction:column;align-items:stretch;padding:23px;gap:20px}
+  #results .cs-next-actions{flex-direction:column;align-items:stretch}
   #results .cs-next strong{font-size:1rem}
 }
 @media(max-width:380px){
