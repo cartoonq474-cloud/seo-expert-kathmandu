@@ -11,15 +11,26 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Bishal Oli home"><strong>BISHAL OLI<span>.</span></strong><small>Search visibility engineering</small></a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/#services">Services</a>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/reviews/">Reviews</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-    <a class="button header-cta" href="/contact/#audit">Request an SEO Audit</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-panel" aria-label="Open navigation menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="nav-panel" id="site-nav-panel">
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a class="button header-cta" href="/contact/#audit">Request an SEO Audit</a>
+      <div class="nav-panel-contact" aria-label="Direct contact">
+        <a href="tel:+9779866735560">+977 9866735560</a>
+        <a href="mailto:bishaloli610@gmail.com">bishaloli610@gmail.com</a>
+        <span class="nav-panel-meta">Kathmandu, Nepal · Working across markets</span>
+      </div>
+    </div>
   </div>
 </header>
+<div class="nav-backdrop" data-nav-backdrop hidden></div>

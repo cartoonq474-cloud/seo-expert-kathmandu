@@ -1,5 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "seoexpertkathmandu.com"
+        }
+      ],
+      "destination": "https://www.seoexpertkathmandu.com/:path*",
+      "permanent": true
+    }
+  ]
 }

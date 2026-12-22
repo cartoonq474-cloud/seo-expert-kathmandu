@@ -69,16 +69,21 @@ function markActiveLink(block, activeHref, scopeSelectorRe) {
   );
 }
 
-function ensureChromeStylesheet(html, eol) {
+function ensureChromeAssets(html, eol) {
   const linkTag = '<link rel="stylesheet" href="/assets/site-chrome.css">';
-  const cleaned = html.replace(/[ \t]*<link\b[^>]*\bhref="\/assets\/site-chrome\.css"[^>]*>\r?\n?/gi, '');
+  const scriptTag = '<script src="/assets/site-chrome.js" defer></script>';
+  let cleaned = html
+    .replace(/[ \t]*<link\b[^>]*\bhref="\/assets\/site-chrome\.css"[^>]*>\r?\n?/gi, '')
+    .replace(/[ \t]*<script\b[^>]*\bsrc="\/assets\/site-chrome\.js"[^>]*>\s*<\/script>\r?\n?/gi, '');
   const matches = [...cleaned.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi)];
   if (matches.length > 0) {
     const last = matches[matches.length - 1];
     const insertAt = last.index + last[0].length;
-    return cleaned.slice(0, insertAt) + eol + linkTag + cleaned.slice(insertAt);
+    cleaned = cleaned.slice(0, insertAt) + eol + linkTag + eol + scriptTag + cleaned.slice(insertAt);
+  } else {
+    cleaned = cleaned.replace(/<\/head>/i, `${linkTag}${eol}${scriptTag}${eol}</head>`);
   }
-  return cleaned.replace(/<\/head>/i, `${linkTag}${eol}</head>`);
+  return cleaned;
 }
 
 function replaceBlock(html, startMarker, endMarker, fallbackRe, replacement, eol, fileLabel) {
@@ -118,7 +123,7 @@ export async function syncChrome({ root = fileURLToPath(new URL('../', import.me
       /<ul\b[^>]*\bclass="footer-links"[^>]*>[\s\S]*?<\/ul>/gi
     );
 
-    let next = ensureChromeStylesheet(original, eol);
+    let next = ensureChromeAssets(original, eol);
     next = replaceBlock(
       next,
       HEADER_START,

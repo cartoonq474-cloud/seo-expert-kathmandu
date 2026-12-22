@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/assets/landing.css">
 <link rel="stylesheet" href="/assets/blog-post.css">
 <link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
 <script src="/assets/blog-post.js" defer></script>
 </head>
 <body class="blog-post" id="top">
@@ -61,18 +62,29 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Bishal Oli home"><strong>BISHAL OLI<span>.</span></strong><small>Search visibility engineering</small></a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/#services">Services</a>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/reviews/">Reviews</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-    <a class="button header-cta" href="/contact/#audit">Request an SEO Audit</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-panel" aria-label="Open navigation menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="nav-panel" id="site-nav-panel">
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a class="button header-cta" href="/contact/#audit">Request an SEO Audit</a>
+      <div class="nav-panel-contact" aria-label="Direct contact">
+        <a href="tel:+9779866735560">+977 9866735560</a>
+        <a href="mailto:bishaloli610@gmail.com">bishaloli610@gmail.com</a>
+        <span class="nav-panel-meta">Kathmandu, Nepal · Working across markets</span>
+      </div>
+    </div>
   </div>
 </header>
+<div class="nav-backdrop" data-nav-backdrop hidden></div>
 <!-- SITE:HEADER:END -->
 
 <main id="main">
@@ -512,7 +524,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <a class="brand" href="/"><strong>BISHAL OLI<span>.</span></strong><small>Search visibility engineering</small></a>
         <p>Semantic SEO &amp; AI Search Optimization Expert.<br>Founder &amp; CEO, GrowZari.<br>Kathmandu, Nepal.</p>
         <ul class="footer-socials" aria-label="Social profiles">
@@ -523,7 +535,7 @@
           <li><a href="https://www.tiktok.com/@bishaloli602" target="_blank" rel="noopener noreferrer">TikTok</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-services">
         <h2>Services</h2>
         <ul class="footer-links">
           <li><a href="/seo-audit/">SEO Audit</a></li>
@@ -536,7 +548,7 @@
           <li><a href="/seo-training/">SEO Training</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-explore">
         <h2>Explore</h2>
         <ul class="footer-links">
           <li><a href="/case-studies/">Case studies</a></li>
@@ -547,7 +559,7 @@
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-contact">
         <h2>Start a conversation</h2>
         <ul class="footer-links">
           <li><a class="wordbreak" href="mailto:bishaloli610@gmail.com">bishaloli610@gmail.com</a></li>
