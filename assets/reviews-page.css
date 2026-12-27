@@ -1050,6 +1050,50 @@
   z-index: -1;
 }
 
+.reviews-page .rv-video-live {
+  cursor: pointer;
+  background: #0f2f27;
+  border-color: #9ec8b6;
+}
+
+.reviews-page .rv-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: -2;
+  transition: transform .35s ease;
+}
+
+.reviews-page .rv-video-live:hover .rv-video-poster {
+  transform: scale(1.03);
+}
+
+.reviews-page .rv-video-live::after {
+  inset: 38% 0 0;
+  background: linear-gradient(transparent, #08231de8);
+}
+
+.reviews-page .rv-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #103f33e6;
+  color: #e9fbf3;
+  border: 1px solid #9adcc466;
+  backdrop-filter: blur(6px);
+}
+
+.reviews-page .rv-live-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5be3a8;
+}
+
 .reviews-page .rv-play-btn {
   position: absolute;
   top: 44%;
@@ -1064,6 +1108,7 @@
   display: grid;
   place-items: center;
   backdrop-filter: blur(6px);
+  text-decoration: none;
   cursor: pointer;
   transition: background-color .2s ease, transform .2s ease;
 }
@@ -1071,6 +1116,16 @@
 .reviews-page .rv-play-btn:hover {
   background: #ffffff42;
   transform: translate(-50%, -50%) scale(1.06);
+}
+
+.reviews-page .rv-live-play {
+  background: #103f33cc;
+  border-color: #ffffffd9;
+  box-shadow: 0 10px 28px #08231d55;
+}
+
+.reviews-page .rv-live-play:hover {
+  background: #1f5c4df2;
 }
 
 .reviews-page .rv-play-btn svg {
@@ -1129,6 +1184,10 @@
   overflow: auto;
 }
 
+.reviews-page .rv-dialog.is-video-mode {
+  width: min(820px, calc(100vw - 32px));
+}
+
 .reviews-page .rv-dialog::backdrop {
   background: #08271de0;
   backdrop-filter: blur(5px);
@@ -1146,8 +1205,23 @@
   color: #fff;
   font-size: 1.5rem;
   line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px #061d2945;
   cursor: pointer;
-  z-index: 1;
+  z-index: 3;
+}
+
+.reviews-page .rv-dialog-player {
+  background: #091d18;
+}
+
+.reviews-page .rv-dialog-player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62dvh;
+  background: #091d18;
 }
 
 .reviews-page .rv-dialog-poster {
@@ -1185,6 +1259,13 @@
 .reviews-page .rv-dialog-copy h3 {
   margin: 0 0 12px;
   font-size: 1.4rem;
+}
+
+.reviews-page .rv-dialog-meta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--green);
+  margin: 0 0 10px;
 }
 
 .reviews-page .rv-dialog-copy p {
@@ -1770,8 +1851,13 @@
   .reviews-page .rv-jump-nav a,
   .reviews-page .rv-platform-link,
   .reviews-page .rv-filter-btn,
-  .reviews-page .rv-play-btn {
+  .reviews-page .rv-play-btn,
+  .reviews-page .rv-video-poster {
     transition: none;
+  }
+
+  .reviews-page .rv-video-live:hover .rv-video-poster {
+    transform: none;
   }
 
   .reviews-page .button:hover {

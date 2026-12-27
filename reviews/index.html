@@ -574,7 +574,7 @@
           <span class="rv-eyebrow">Video stories</span>
           <h2 id="video-reviews-title">Video Testimonials</h2>
         </div>
-        <p>Dedicated space for recorded client video stories across core industries. Preview slots below will be replaced as client video recordings are supplied and approved.</p>
+        <p>Watch recorded client video feedback alongside upcoming industry story slots as additional client recordings are supplied and approved.</p>
       </header>
 
       <!--
@@ -583,17 +583,17 @@
         or responsive privacy-enhanced embed, and update .rv-preview-tag to the client's sector & date.
       -->
       <div class="rv-video-grid">
-        <article class="rv-video-card rv-tone-1">
-          <span class="rv-preview-tag">Preview · video slot</span>
-          <div class="rv-video-art" aria-hidden="true"><span>01</span><i></i><b></b></div>
-          <button class="rv-play-btn" type="button" data-preview-title="Travel &amp; trekking" aria-label="Open Travel &amp; trekking video preview slot">
+        <article class="rv-video-card rv-video-live" data-video-card>
+          <span class="rv-preview-tag rv-live-tag">Portugal · 0:36</span>
+          <img class="rv-video-poster" src="/assets/testimonials/testimonial-from-portugal-poster.webp" width="1024" height="576" alt="Dipendra Gahatraj from Rankmais in Lisbon, Portugal" loading="lazy" decoding="async">
+          <a class="rv-play-btn rv-live-play" href="/assets/testimonials/testimonial-from-portugal.mp4" data-video-trigger data-video-title="Dipendra Gahatraj — Rankmais" data-video-meta="Digital marketing agency · Lisbon, Portugal" data-video-summary="Dipendra Gahatraj from Rankmais in Lisbon, Portugal shares his experience collaborating with Bishal Oli on SEO and client website design." aria-label="Play video testimonial from Dipendra Gahatraj, Rankmais (Lisbon, Portugal)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
-          </button>
+          </a>
           <div class="rv-video-caption">
-            <span class="rv-video-num" aria-hidden="true">01</span>
+            <span class="rv-video-num" aria-hidden="true">DG</span>
             <div>
-              <h3>Travel &amp; trekking</h3>
-              <p>Client video coming soon</p>
+              <h3>Dipendra Gahatraj</h3>
+              <p>Rankmais · Lisbon, Portugal</p>
             </div>
           </div>
         </article>
@@ -601,13 +601,13 @@
         <article class="rv-video-card rv-tone-2">
           <span class="rv-preview-tag">Preview · video slot</span>
           <div class="rv-video-art" aria-hidden="true"><span>02</span><i></i><b></b></div>
-          <button class="rv-play-btn" type="button" data-preview-title="E-commerce" aria-label="Open E-commerce video preview slot">
+          <button class="rv-play-btn" type="button" data-preview-title="Travel &amp; trekking" aria-label="Open Travel &amp; trekking video preview slot">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
           </button>
           <div class="rv-video-caption">
             <span class="rv-video-num" aria-hidden="true">02</span>
             <div>
-              <h3>E-commerce</h3>
+              <h3>Travel &amp; trekking</h3>
               <p>Client video coming soon</p>
             </div>
           </div>
@@ -616,13 +616,13 @@
         <article class="rv-video-card rv-tone-3">
           <span class="rv-preview-tag">Preview · video slot</span>
           <div class="rv-video-art" aria-hidden="true"><span>03</span><i></i><b></b></div>
-          <button class="rv-play-btn" type="button" data-preview-title="SaaS &amp; technology" aria-label="Open SaaS &amp; technology video preview slot">
+          <button class="rv-play-btn" type="button" data-preview-title="E-commerce" aria-label="Open E-commerce video preview slot">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
           </button>
           <div class="rv-video-caption">
             <span class="rv-video-num" aria-hidden="true">03</span>
             <div>
-              <h3>SaaS &amp; technology</h3>
+              <h3>E-commerce</h3>
               <p>Client video coming soon</p>
             </div>
           </div>
@@ -647,6 +647,7 @@
 
     <dialog class="rv-dialog" aria-labelledby="rv-dialog-title" aria-describedby="rv-dialog-description">
       <button class="rv-dialog-close" type="button" aria-label="Close video preview">×</button>
+      <div class="rv-dialog-player" hidden><video controls playsinline preload="metadata"></video></div>
       <div class="rv-dialog-poster">
         <span class="rv-preview-tag">Video preview</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
@@ -654,6 +655,7 @@
       </div>
       <div class="rv-dialog-copy">
         <h3 id="rv-dialog-title">Client video preview</h3>
+        <p class="rv-dialog-meta" hidden></p>
         <p id="rv-dialog-description">This is a reserved video slot. Once supplied and approved for publication, the client’s recorded video testimonial will appear directly here.</p>
         <button class="button button-outline" type="button" data-close-preview>Back to reviews</button>
       </div>

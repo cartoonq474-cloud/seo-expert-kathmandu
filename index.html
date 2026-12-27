@@ -318,23 +318,23 @@
     <button type="button" id="cr-platforms-tab" aria-controls="cr-platforms-panel">Platform Reviews</button>
   </div>
   <div class="cr-main-panel" id="cr-videos-panel" aria-labelledby="cr-videos-tab">
-    <div class="cr-scroll" tabindex="0" role="region" aria-label="Video review previews, scroll horizontally"><div class="cr-track"><div class="cr-card-group"><article class="cr-video cr-tone-1">
-  <span class="cr-preview-tag">Preview · video slot</span>
-  <div class="cr-video-art" aria-hidden="true"><span>01</span><i></i><b></b></div>
-  <button class="cr-preview-play" type="button" data-preview-title="Travel & tourism" aria-label="Open travel & tourism video placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></button>
-  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">01</span><div><h3>Travel & tourism</h3><p>Client video coming soon</p></div></div>
+    <div class="cr-scroll" tabindex="0" role="region" aria-label="Video review previews, scroll horizontally"><div class="cr-track"><div class="cr-card-group"><article class="cr-video cr-video-live" data-video-card>
+  <span class="cr-preview-tag cr-live-tag">Portugal · 0:36</span>
+  <img class="cr-video-poster" src="/assets/testimonials/testimonial-from-portugal-poster.webp" width="1024" height="576" alt="Dipendra Gahatraj from Rankmais in Lisbon, Portugal" loading="lazy" decoding="async">
+  <a class="cr-preview-play cr-live-play" href="/assets/testimonials/testimonial-from-portugal.mp4" data-video-trigger data-video-title="Dipendra Gahatraj — Rankmais" data-video-meta="Digital marketing agency · Lisbon, Portugal" data-video-summary="Dipendra Gahatraj from Rankmais in Lisbon, Portugal shares his experience collaborating with Bishal Oli on SEO and client website design." aria-label="Play video testimonial from Dipendra Gahatraj, Rankmais (Lisbon, Portugal)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></a>
+  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">DG</span><div><h3>Dipendra Gahatraj</h3><p>Rankmais · Lisbon, Portugal</p></div></div>
 </article>
 <article class="cr-video cr-tone-2">
   <span class="cr-preview-tag">Preview · video slot</span>
   <div class="cr-video-art" aria-hidden="true"><span>02</span><i></i><b></b></div>
-  <button class="cr-preview-play" type="button" data-preview-title="Ecommerce" aria-label="Open ecommerce video placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></button>
-  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">02</span><div><h3>Ecommerce</h3><p>Client video coming soon</p></div></div>
+  <button class="cr-preview-play" type="button" data-preview-title="Travel &amp; tourism" aria-label="Open travel &amp; tourism video placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></button>
+  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">02</span><div><h3>Travel &amp; tourism</h3><p>Client video coming soon</p></div></div>
 </article>
 <article class="cr-video cr-tone-3">
   <span class="cr-preview-tag">Preview · video slot</span>
   <div class="cr-video-art" aria-hidden="true"><span>03</span><i></i><b></b></div>
-  <button class="cr-preview-play" type="button" data-preview-title="SaaS & technology" aria-label="Open saas & technology video placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></button>
-  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">03</span><div><h3>SaaS & technology</h3><p>Client video coming soon</p></div></div>
+  <button class="cr-preview-play" type="button" data-preview-title="Ecommerce" aria-label="Open ecommerce video placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg></button>
+  <div class="cr-video-caption"><span class="cr-avatar" aria-hidden="true">03</span><div><h3>Ecommerce</h3><p>Client video coming soon</p></div></div>
 </article>
 <article class="cr-video cr-tone-4">
   <span class="cr-preview-tag">Preview · video slot</span>
@@ -522,8 +522,9 @@
 <div class="cr-section-foot"><a class="button button-outline" href="/reviews/">Explore all reviews, platforms &amp; review standards <span aria-hidden="true">↗</span></a></div>
 <dialog class="cr-dialog" aria-labelledby="cr-dialog-title" aria-describedby="cr-dialog-description">
   <button class="cr-dialog-close" type="button" aria-label="Close video preview">×</button>
+  <div class="cr-dialog-player" hidden><video controls playsinline preload="metadata"></video></div>
   <div class="cr-dialog-poster"><span class="cr-preview-tag">Video preview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span>Client story coming soon</span></div>
-  <div class="cr-dialog-copy"><h3 id="cr-dialog-title">Client video preview</h3><p id="cr-dialog-description">This is a preview slot. A real client video will be added here once supplied. No testimonial footage is available yet.</p><button class="button button-outline" type="button" data-close-preview>Back to reviews</button></div>
+  <div class="cr-dialog-copy"><h3 id="cr-dialog-title">Client video preview</h3><p class="cr-dialog-meta" hidden></p><p id="cr-dialog-description">This is a preview slot. Additional client testimonial videos will be added here as they are supplied.</p><button class="button button-outline" type="button" data-close-preview>Back to reviews</button></div>
 </dialog>
 </section>
 
