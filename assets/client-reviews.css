@@ -82,9 +82,11 @@
 .cr-review-avatar svg{width:37px;height:37px;fill:#88a397}
 .cr-avatar-1{background:#edf0dd}.cr-avatar-1 svg{fill:#a3a888}
 .cr-avatar-2{background:#e2ecf0}.cr-avatar-2 svg{fill:#8da4af}
+.cr-review-avatar.cr-avatar-initials{font-size:0.75rem;font-weight:700;color:#265143;letter-spacing:.02em}
 .cr-reviewer strong{display:block;font-size:0.75rem;font-weight:650;line-height:1.4}
 .cr-reviewer div>span{display:block;font-size:0.6875rem;color:#607068;line-height:1.5;margin-top:2px}
 .cr-card-preview{font-size:0.625rem;font-weight:600;color:#577064;border:1px solid #d7e5dc;border-radius:20px;padding:3px 6px;margin-left:auto;white-space:nowrap}
+.cr-card-verified{font-size:0.625rem;font-weight:650;color:var(--green);background:#eaf6f0;border:1px solid #b9dccb;border-radius:20px;padding:3px 8px;margin-left:auto;white-space:nowrap}
 .cr-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .cr-dialog{padding:0;width:min(520px,calc(100vw - 32px));max-height:90dvh;border:1px solid #b8cfc3;border-radius:22px;color:var(--ink);background:var(--paper);box-shadow:0 25px 100px #061d2940;overflow:auto}
 .cr-dialog.is-video-mode{width:min(820px,calc(100vw - 32px))}

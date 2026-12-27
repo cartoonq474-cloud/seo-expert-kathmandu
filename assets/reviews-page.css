@@ -908,6 +908,13 @@
   fill: #8da4af;
 }
 
+.reviews-page .rv-avatar-initials {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #265143;
+  letter-spacing: .02em;
+}
+
 .reviews-page .rv-author strong {
   display: block;
   font-size: 0.8125rem;
@@ -931,6 +938,18 @@
   border: 1px solid #d5e3db;
   border-radius: 100px;
   padding: 3px 8px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.reviews-page .rv-verified-pill {
+  font-size: 0.6875rem;
+  font-weight: 650;
+  color: var(--green);
+  background: #eaf6f0;
+  border: 1px solid #b9dccb;
+  border-radius: 100px;
+  padding: 3px 9px;
   margin-left: auto;
   white-space: nowrap;
 }

@@ -40,8 +40,10 @@
   function applyFilters() {
     let visible = 0;
     cards.forEach(card => {
-      const matchPlatform = activePlatform === 'all' || card.dataset.platform === activePlatform;
-      const matchService = activeService === 'all' || card.dataset.service === activeService;
+      const platforms = (card.dataset.platform || '').split(/\s+/);
+      const services = (card.dataset.service || '').split(/\s+/);
+      const matchPlatform = activePlatform === 'all' || platforms.includes(activePlatform);
+      const matchService = activeService === 'all' || services.includes(activeService);
       const show = matchPlatform && matchService;
       card.hidden = !show;
       if (show) visible++;
